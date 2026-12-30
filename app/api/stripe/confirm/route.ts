@@ -21,8 +21,8 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ success: true, message: "Course added to purchased list." });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Course purchase sync error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: (error instanceof Error ? error.message : "Unexpected server error") }, { status: 500 });
   }
 }
