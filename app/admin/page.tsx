@@ -5,7 +5,6 @@ import {useState, useEffect} from "react";
 import {db} from "@/lib/firebase";
 import {collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp, setDoc} from "firebase/firestore";
 import BlogModal from "@/components/sections/BlogModal";
-import {sendBuildStatusEmail} from "@/lib/email-service";
 import {FaPlus, FaSave, FaTrash, FaSignOutAlt, FaVideo, FaCog, FaNewspaper, FaBullhorn, FaUsers, FaUpload, FaTools, FaGraduationCap, FaUser, FaGlobe, FaSearch, FaCheckCircle, FaWhatsapp, FaEnvelope, FaDownload, FaTimes} from "react-icons/fa";
 import {useAuth} from "@/hooks/useAuth";
 import {signOut} from "firebase/auth";
@@ -26,7 +25,7 @@ interface BuildData {
     title: string;
     name: string;
     email?: string;
-    phone?: string | number;
+    phone?: string;
     projectType: string;
     pages?: number;
     status?: "pending" | "progress" | "complete" | "cancelled";
@@ -300,21 +299,40 @@ export default function AdminDashboard () {
     );
 
     const handleUpdateStatus = async (build: BuildData, status: "progress" | "complete" | "cancelled" | "issue", extraData?: Record<string, string>) => {
-        if(!build.email) {
-            alert("No email linked to this build!");
-            return;
-        }
+        try {
+            const updateMessage = extraData?.reason || extraData?.message || "";
+            await updateDoc(doc(db, "builds", build.id), {
+                ...(status !== "issue" ? {status} : {}),
+                lastUpdate: updateMessage,
+                updatedAt: serverTimestamp(),
+                lastNotifiedAt: serverTimestamp()
+            });
 
-        // 1. Send Email
-        await sendBuildStatusEmail(build.email, status, {title: build.title, ...extraData});
+            const phone = String(build.phone || "").replace(/[^0-9]/g, "");
+            if (phone) {
+                const statusLabel = status === "progress" ? "Work has started"
+                    : status === "complete" ? "Your project is complete"
+                    : status === "cancelled" ? "Your project request has been cancelled"
+                    : "There is an update about your project";
+                const message = [
+                    `Hello ${build.name || "there"},`,
+                    statusLabel + ".",
+                    `Project: ${build.title}`,
+                    `Build ID: ${build.buildId}`,
+                    updateMessage ? `Details: ${updateMessage}` : "",
+                    "— PoshCodes"
+                ].filter(Boolean).join("\n");
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+            }
 
-        // 2. Update Firestore Status
-        if(status !== 'issue') { // Issue doesn't necessarily change status
-            const buildRef = doc(db, "builds", build.id);
-            await updateDoc(buildRef, {status: status});
-            alert(`Status updated to ${status} and email sent.`);
-        } else {
-            alert(`Email sent regarding issue.`);
+            toaster.create({
+                title: status === "issue" ? "Build update saved" : "Build status updated",
+                description: phone ? "A WhatsApp message is ready to send." : "No WhatsApp number is linked. The update was saved.",
+                type: "success"
+            });
+        } catch (error) {
+            console.error("Unable to update build:", error);
+            toaster.create({title: "Build update failed", description: "Please try again.", type: "error"});
         }
     };
 
@@ -438,8 +456,8 @@ export default function AdminDashboard () {
 
     return (
         <Box minH="100vh" overflow='hidden' bg="background" color="foreground" minWidth='full'>
-            <Container position={'relative'} minWidth='100%' p={8} >
-                <Flex justify="space-between" align="center" mb={10} wrap={'wrap'} gap={3} width='full' mt={4}>
+            <Container position={'relative'} minWidth='100%' p={{ base: 3, md: 5 }} >
+                <Flex justify="space-between" align="center" mb={4} wrap={'wrap'} gap={3} width='full' mt={4}>
                     <VStack align="start" gap={1}>
                         <Heading color="brandGreen.500" size="2xl" fontSize={{base: 25, md: 30}} fontFamily={'PoppinsSemi'}>
                             Admin <Text as="span" color="foreground" fontSize={{base: 25, md: 30}} fontFamily={'PoppinsSemi'} >Dashboard</Text>
@@ -502,7 +520,7 @@ export default function AdminDashboard () {
                     overflowY='auto'
                     pb={'10px'}
                 >
-                    <Tabs.List mb={6} position='sticky' top={0} bg="background/70" backdropFilter='blur(10px) brightness(80%)' justifyContent='space-between' p={1} overflowX={'auto'} width='100%' scrollbarColor={'transparent'} alignItems='center' gap={10}>
+                    <Tabs.List mb={3} position='sticky' top={0} bg="background/70" backdropFilter='blur(10px) brightness(80%)' justifyContent='space-between' p={1} overflowX={'auto'} width='100%' scrollbarColor={'transparent'} alignItems='center' gap={3}>
                         {
                             tabs.map((tab, index) => {
                                 return <Tabs.Trigger value={tab.name.toLowerCase()} fontFamily={'PoppinsSemi'} gap={'6px'} _selected={{color: 'brandGreen.500', borderColor: 'brandGreen.500'}} key={index} colorPalette={'brandGreen.500'} m={0} p={0} minWidth='max-content' flexShrink={1}>
@@ -513,14 +531,14 @@ export default function AdminDashboard () {
                     </Tabs.List>
 
                     <Tabs.Content value="builds" overflowY='auto' >
-                        <SimpleGrid columns={{base: 1, lg: 2}} gap={8}>
+                        <SimpleGrid columns={{base: 1, xl: 2}} gap={4}>
                             {/* List Column */}
                             {filteredBuilds !== null && filteredBuilds.length > 0 &&
-                                <VStack align="stretch" gap={4} maxH="80vh" overflowY="auto">
+                                <VStack align="stretch" gap={2} maxH="70vh" overflowY="auto">
                                     {filteredBuilds.map(build => (
                                         <Box
                                             key={build.id}
-                                            p={4}
+                                            p={3}
                                             bg={selectedBuild?.id === build.id ? "brandGreen.900" : "gray.900"}
                                             borderRadius="xl"
                                             cursor="pointer"
@@ -538,7 +556,7 @@ export default function AdminDashboard () {
                                                 } padding={2} paddingInline={4}>{build.status || 'NEW'}</Badge>
                                                 <Text fontSize="xs" color="gray.500">{build.buildId}</Text>
                                             </HStack>
-                                            <Heading size="md" mb={1}>{build.title}</Heading>
+                                            <Heading size="sm" mb={1}>{build.title}</Heading>
                                             <Text color="gray.400" fontSize="sm">{build.name} • {build.projectType}</Text>
                                         </Box>
                                     ))}
@@ -546,9 +564,9 @@ export default function AdminDashboard () {
                             }
 
                             {/* Detail Column */}
-                            <Box bg="gray.800" p={4} borderRadius="xl" border="1px solid white" borderColor="whiteAlpha.200">
+                            <Box bg="gray.800" p={3} borderRadius="xl" border="1px solid white" borderColor="whiteAlpha.200">
                                 {selectedBuild ? (
-                                    <Flex align="stretch" gap={4} overflowY="auto" maxH="80vh" justify="center" direction="row" wrap='wrap' style={{padding: '10px'}}>
+                                    <Flex align="stretch" gap={4} overflowY="auto" maxH="70vh" justify="start" direction="row" wrap='wrap' style={{padding: '4px'}}>
                                         <Heading size="lg" fontFamily={'PoppinsSemi'} minWidth='100%'>{selectedBuild.title}</Heading>
 
                                         <HStack gap={4} wrap={'wrap'} align="stretch" justify={'center'}>
