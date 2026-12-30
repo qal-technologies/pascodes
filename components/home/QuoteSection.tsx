@@ -24,18 +24,18 @@ export default function QuoteSection () {
     const currentQuote = TECH_QUOTES[currentIndex];
 
     return (
-        <Section padding={15} pt={'100px'} pb={'100px'} bgColor="brandGreen.900/20" key="quote" id='quote-section'>
+        <Section padding={{ base: 6, md: 12 }} pt={{ base: "5rem", md: "6.5rem" }} pb={{ base: "5rem", md: "6.5rem" }} bgColor="brandGreen.900/20" key="quote" id='quote-section'>
             <Container ref={containerRef} alignSelf='center' maxW="container.md" placeItems='center' placeContent='center' justifySelf={'center'} textAlign='center'>
                 <Reveal key={currentIndex}>
                     <Text
-                        fontSize={{base: "2xl", md: "4xl"}}
+                        fontSize={{base: "xl", sm: "2xl", md: "3xl", lg: "4xl"}}
                         fontWeight="bold"
                         fontFamily="PoppinsSemi"
                         color="foreground"
                         mb={5}
-                        lineHeight="shorter"
+                        lineHeight={{ base: "1.4", md: "1.35" }}
                         className="neon-text"
-                        px={10}
+                        px={{ base: 2, sm: 4, md: 8 }}
                         textAlign={'center'}
                     >
                         &quot;{currentQuote.text}&quot;
