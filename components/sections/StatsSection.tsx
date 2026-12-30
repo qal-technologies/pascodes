@@ -4,6 +4,7 @@ import {Box, Container, SimpleGrid, Text, Heading, VStack, HStack, Icon} from "@
 import {motion, useInView} from "framer-motion";
 import {useRef, useState, useEffect} from "react";
 import {FaCode, FaUsers, FaStar} from "react-icons/fa";
+import type { IconType } from "react-icons";
 
 const MotionHeading = motion.create(Heading);
 
@@ -18,10 +19,10 @@ const Counter = ({value, duration = 2}: {value: number, duration?: number}) => {
             const end = value;
             if (start === end) return;
 
-            let totalMiliseconds = duration * 1000;
-            let incrementTime = (totalMiliseconds / end);
+            const totalMiliseconds = duration * 1000;
+            const incrementTime = totalMiliseconds / end;
 
-            let timer = setInterval(() => {
+            const timer = setInterval(() => {
                 start += 1;
                 setCount(start);
                 if (start === end) clearInterval(timer);
@@ -32,7 +33,7 @@ const Counter = ({value, duration = 2}: {value: number, duration?: number}) => {
     return <span ref={ref} style={{fontSize: '1.8rem'}}>{count}</span>;
 };
 
-const StatItem = ({icon, label, value, suffix = " +"}: {icon: any, label: string, value: number, suffix?: string}) => (
+const StatItem = ({icon, label, value, suffix = " +"}: {icon: IconType, label: string, value: number, suffix?: string}) => (
     <VStack 
         p={{ base: 3, md: 5 }} 
         bg="whiteAlpha.50" 
