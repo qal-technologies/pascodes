@@ -610,13 +610,14 @@ export default function AdminDashboard () {
                                             </Box>
                                         </HStack>
 
-                                        <Box bg="blackAlpha.500" p={2} borderRadius="md">
-                                            <Text fontStyle="italic" color="gray.300">
-                                                {selectedBuild?.description}
-                                            </Text>
-                                        </Box>
+                                        <details className="w-full rounded-lg border border-white/10 bg-black/20 p-3">
+                                            <summary className="cursor-pointer text-xs font-semibold text-emerald-400">View project description</summary>
+                                            <Text fontSize="sm" color="gray.300" mt={2} whiteSpace="pre-wrap">{selectedBuild?.description || "No description supplied."}</Text>
+                                        </details>
 
-                                        <Heading size="sm" mt={4} minW='100%' >Actions</Heading>
+                                        <details className="w-full rounded-lg border border-white/10 p-3">
+                                            <summary className="cursor-pointer text-xs font-semibold text-emerald-400">Build actions and client updates</summary>
+                                            
                                         <HStack gap={4} flexWrap={'wrap'} wrap={'wrap'} justify="center" style={{padding: '10px'}}>
                                             <Button
                                                 colorPalette="green"
@@ -663,6 +664,7 @@ export default function AdminDashboard () {
                                                 Send Update
                                             </Button>
                                         </HStack>
+                                        </details>
 
                                         <HStack pt={6} justify="center" wrap={'wrap'}>
                                             {selectedBuild.phone &&
