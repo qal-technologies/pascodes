@@ -75,12 +75,12 @@ export default function Banner() {
       align='center'
       justify='space-evenly'
       w='full'
-      minH='100vh'
-      paddingInline='20px'
-      paddingBlock='20vh'
-      paddingBottom='10vh'
+      minH={{ base: 'auto', lg: '100svh' }}
+      paddingInline={{ base: 5, md: 8, xl: 12 }}
+      paddingBlock={{ base: '7.5rem', md: '9rem', lg: '8rem' }}
+      paddingBottom={{ base: '4rem', lg: '5rem' }}
       overflow='visible'
-      gap={'10%'}
+      gap={{ base: 8, xl: 16 }}
       userSelect='none'
       className='transition-all'
       ref={ref}>
@@ -115,7 +115,7 @@ export default function Banner() {
       />
 
       <Box
-        width='100%'
+        width={{ base: '100%', lg: 'min(52%, 600px)' }}
         maxWidth={600}
         overflow={'hidden'}
         display='flex'
@@ -125,7 +125,7 @@ export default function Banner() {
         paddingBlock={{ base: '5rem', lg: 'none' }}
         className='z-upper'>
         <Text
-          fontSize={{ base: '2.5rem', lg: '3rem' }}
+          fontSize={{ base: '2rem', sm: '2.4rem', lg: '2.8rem' }}
           fontFamily={'PoppinsSemi'}>
           Building{' '}
           <span
@@ -139,11 +139,12 @@ export default function Banner() {
         </Text>
 
         <Text
-          fontSize={{ base: '3rem', lg: '3.4rem' }}
+          fontSize={{ base: '2.65rem', sm: '3.1rem', lg: '3.5rem' }}
           fontFamily={'PoppinsBold'}
           color={'brandGreen.500'}
-          marginBlock={-3}
-          marginBottom={-3}>
+          lineHeight={1.05}
+          marginBlock={0}
+          marginBottom={0}>
           World&apos;s
           best
         </Text>
@@ -189,7 +190,7 @@ export default function Banner() {
           gap={4}
           marginTop={8}
           width={'100%'}
-          paddingBlock={4}
+          paddingBlock={3}
           justifyContent={{ base: 'center', lg: 'flex-start' }}>
           {wwa.map((tag) => {
             return (
