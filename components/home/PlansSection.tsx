@@ -22,7 +22,7 @@ export default function PlansSection() {
     router.push(`/build?type=${plan.type}&pages=${plan.pages}`);
   };
 
-  const convertCurrency = async (amount: any) => {
+  const convertCurrency = async (amount: number) => {
     // let currency;
     // const Currencyres = await fetch('http://ip-api.com/json/').then((res) =>
     //   res.json(),
