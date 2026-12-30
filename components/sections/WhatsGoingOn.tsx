@@ -95,7 +95,7 @@ export default function WhatsGoingOn () {
 
     return (
         <Box py={16} id="whats-going-on">
-            <VStack align="stretch" gap={10}>
+            <VStack align="stretch" gap={{ base: 4, md: 6 }}>
                 <Box>
                     <Text color="brandGreen.500" fontWeight="bold" letterSpacing="widest" textTransform="uppercase" mb={2} fontSize="md">
                         Latest Updates
@@ -106,7 +106,7 @@ export default function WhatsGoingOn () {
                 </Box>
 
                 <Tabs.Root defaultValue="All" onValueChange={(e) => setCategory(e.value)}>
-                    <Tabs.List mb={10} gap={10}
+                    <Tabs.List mb={10} gap={{ base: 4, md: 6 }}
                         justifyContent='space-between' p={1} overflowX={'auto'} width='full' scrollbarColor={'transparent'} px={3}
                     >
                         {categories.map(cat => (
@@ -126,7 +126,7 @@ export default function WhatsGoingOn () {
                     </Tabs.List>
 
                     <Tabs.Content value={category}>
-                        <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={8}>
+                        <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={{ base: 4, md: 5 }}>
                             {filteredPosts.map((post, index) => (
                                 <Reveal key={post.id} delay={index * 0.1}>
                                     <Box
@@ -162,7 +162,7 @@ export default function WhatsGoingOn () {
                                             </Badge>
                                         </Box>
 
-                                        <VStack p={6} align="start" gap={4} flex={1}>
+                                        <VStack p={4} align="start" gap={4} flex={1}>
                                             <HStack color="gray.500" fontSize="xs">
                                                 <FaCalendarAlt />
                                                 <Text>
