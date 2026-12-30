@@ -299,17 +299,26 @@ export default function AdminDashboard () {
     );
 
     const handleUpdateStatus = async (build: BuildData, status: "progress" | "complete" | "cancelled" | "issue", extraData?: Record<string, string>) => {
+        const phone = String(build.phone || "").replace(/[^0-9]/g, "");
+        const whatsappWindow = phone ? window.open("about:blank", "_blank") : null;
         try {
             const updateMessage = extraData?.reason || extraData?.message || "";
+            const nextStatus = status === "issue" ? (build.status || "pending") : status;
             await updateDoc(doc(db, "builds", build.id), {
                 ...(status !== "issue" ? {status} : {}),
                 lastUpdate: updateMessage,
-                updatedAt: serverTimestamp(),
-                lastNotifiedAt: serverTimestamp()
+                updatedAt: serverTimestamp()
             });
+            await setDoc(doc(db, "build_tracking", build.buildId), {
+                buildId: build.buildId,
+                title: build.title,
+                projectType: build.projectType,
+                status: nextStatus,
+                lastUpdate: updateMessage,
+                updatedAt: serverTimestamp()
+            }, {merge: true});
 
-            const phone = String(build.phone || "").replace(/[^0-9]/g, "");
-            if (phone) {
+            if (whatsappWindow && phone) {
                 const statusLabel = status === "progress" ? "Work has started"
                     : status === "complete" ? "Your project is complete"
                     : status === "cancelled" ? "Your project request has been cancelled"
@@ -322,15 +331,18 @@ export default function AdminDashboard () {
                     updateMessage ? `Details: ${updateMessage}` : "",
                     "— PoshCodes"
                 ].filter(Boolean).join("\n");
-                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+                whatsappWindow.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            } else if (whatsappWindow) {
+                whatsappWindow.close();
             }
 
             toaster.create({
                 title: status === "issue" ? "Build update saved" : "Build status updated",
-                description: phone ? "A WhatsApp message is ready to send." : "No WhatsApp number is linked. The update was saved.",
+                description: phone ? "WhatsApp opened with a prepared client update." : "Saved successfully. Add a client WhatsApp number to send a message.",
                 type: "success"
             });
         } catch (error) {
+            whatsappWindow?.close();
             console.error("Unable to update build:", error);
             toaster.create({title: "Build update failed", description: "Please try again.", type: "error"});
         }
