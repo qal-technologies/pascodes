@@ -488,84 +488,53 @@ function BuildPageContent() {
                     (max 50)
                   </span>
                 </Field.Label>
-                <Flex
-                  align='center'
-                  wrap='wrap'
-                  gap='10px'>
+                <SimpleGrid columns={{ base: 1, sm: 2 }} gap={3} width='100%'>
                   <Input
                     name='title'
                     value={build.title}
                     onChange={handleChange}
-                    padding={0}
-                    width='max-content'
-                    maxWidth='300px'
+                    width='100%'
                     maxLength={50}
-                    fontSize='md'
-                    borderRadius='0'
-                    placeholder='Enter project title '
-                    _placeholder={{ fontSize: 'sm' }}
-                    _focus={{
-                      borderBottom: '1px solid ',
-                      borderColor: 'brandGreen.500',
-                      paddingBottom: '5px',
-                    }}
+                    fontSize='sm'
+                    borderRadius='md'
+                    placeholder='Project title'
                   />
                   <Input
                     name='name'
                     value={build.name}
                     onChange={handleChange}
-                    width='max-content'
-                    maxWidth='200px'
+                    width='100%'
+                    fontSize='sm'
                     variant='flushed'
-                    placeholder='Your Name (Required)*'
+                    placeholder='Your name (required)'
                     required
-                    _placeholder={{ fontSize: 'xs', color: 'gray.400' }}
                     borderBottom='1px solid'
                     borderColor='brandGreen.500'
                   />
-                  <Input
-                    name='email'
-                    type='email'
-                    value={build.email}
-                    onChange={handleChange}
-                    width='max-content'
-                    maxWidth='250px'
-                    variant='flushed'
-                    placeholder='Email (Optional)'
-                    _placeholder={{ fontSize: '16px', color: 'gray.400' }}
-                    borderBottom='1px solid'
-                    borderColor='brandGreen.500'
-                  />
-                  <Input
-                    name='phone'
-                    type='tel'
-                    value={build.phone}
-                    onChange={handleChange}
-                    width='max-content'
-                    maxWidth='220px'
-                    variant='flushed'
-                    placeholder='WhatsApp number (+country code)'
-                    _placeholder={{ fontSize: 'xs', color: 'gray.400' }}
-                    borderBottom='1px solid'
-                    borderColor='brandGreen.500'
-                  />
-                  {build.projectType && (
-                    <Tag.Root
-                      ml={2}
-                      padding={1.5}
-                      paddingInline={3.5}
-                      borderRadius={16}
-                      color='brandGreen.500'
-                      variant={'subtle'}
-                      border='1px solid '
-                      borderColor={'brandGreen.500'}>
-                      <Tag.Label fontSize={12}>
-                        {build.projectType[0].toUpperCase() +
-                          build.projectType.slice(1)}
-                      </Tag.Label>
-                    </Tag.Root>
-                  )}
-                </Flex>
+                  <details className="sm:col-span-2 rounded-md border border-white/10 px-3 py-2">
+                    <summary className="cursor-pointer text-xs font-medium text-emerald-400">Add contact details (optional)</summary>
+                    <SimpleGrid columns={{ base: 1, sm: 2 }} gap={3} mt={3}>
+                      <Input
+                        name='email'
+                        type='email'
+                        value={build.email}
+                        onChange={handleChange}
+                        width='100%'
+                        size='sm'
+                        placeholder='Email address'
+                      />
+                      <Input
+                        name='phone'
+                        type='tel'
+                        value={build.phone}
+                        onChange={handleChange}
+                        width='100%'
+                        size='sm'
+                        placeholder='WhatsApp number (+country code)'
+                      />
+                    </SimpleGrid>
+                  </details>
+                </SimpleGrid>
               </Field.Root>
               <Field.Root mb={4}>
                 <Field.Label
