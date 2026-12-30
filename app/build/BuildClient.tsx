@@ -48,6 +48,7 @@ interface buildProps {
   title: string;
   name: string;
   email: string;
+  phone: string;
   projectType: string;
   pages: number;
   description: string;
@@ -68,6 +69,7 @@ const useUnfinishedBuild = () => {
       title: '',
       name: '',
       email: '',
+      phone: '',
       projectType: '',
       pages: 4,
       description: '',
@@ -110,6 +112,7 @@ function BuildPageContent() {
 
   const [trackId, setTrackId] = useState('');
   const [trackedBuild, setTrackedBuild] = useState<any>(null);
+  const [showEstimateDetails, setShowEstimateDetails] = useState(false);
   const [isTrackLoading, setIsTrackLoading] = useState(false);
 
   useEffect(() => {
@@ -191,7 +194,10 @@ function BuildPageContent() {
   };
 
   const handleFinishBuild = async () => {
-    const buildId = Math.random().toString(36).substring(2, 15).toUpperCase();
+    if (!buttonCheck || estimate === null) return;
+    setIsLoading(true);
+    const buildId = (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/-/g, '').slice(0, 12).toUpperCase();
+
     try {
       await addDoc(collection(db, 'builds'), {
         ...build,
@@ -204,51 +210,42 @@ function BuildPageContent() {
         createdAt: new Date().toISOString(),
       });
 
-      const Breakdown = () => {
-        if (priceBreakdown) {
-          Object.entries(priceBreakdown).map(([key, value]) => {
-            const innerValue = new Intl.NumberFormat('en-US', {
-              style: 'currency',
-              currency: 'USD',
-            }).format(value);
+      const breakdownText = priceBreakdown
+        ? Object.entries(priceBreakdown).map(([key, value]) =>
+            `• ${key}: ${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)}`
+          ).join('\\n')
+        : 'Not provided';
 
-            return [`${key.toUpperCase()}  - ${innerValue}`];
-          });
-        }else{
-          return 'Not provided';
-        }
-      };
+      const message = [
+        '*New PoshCodes Build Request*',
+        `*Project:* ${build.title}`,
+        `*Client:* ${build.name}`,
+        `*Type:* ${build.projectType}`,
+        `*Build ID:* ${buildId}`,
+        `*Email:* ${build.email || 'Not provided'}`,
+        `*Phone:* ${build.phone || 'Not provided'}`,
+        `*Pages:* ${build.pages}`,
+        `*Estimate:* ${fmtUSDestimate || 'Pending confirmation'}`,
+        '*Breakdown:*',
+        breakdownText,
+        '*Description:*',
+        build.description,
+      ].join('\\n');
 
-      const message = `
-        *New Build Request!*
-        *Title:* ${build.title}.* 
-        \n
-        ${build.name? 'Hi, I am ' + build.name + '. ' : ''}
-        I'm interested in a ${build.projectType} website.
-        \n
-        *ID:* ${buildId}
-        *Email:* ${build.email || 'Not provided'}
-        *Price:* ${fmtUSDestimate}
-        *Pages:* ${build.pages}
-        *Breakdown:* ${Breakdown()}
-      `;
-      const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-        message,
-      )}`;
-      window.location.href = whatsappUrl;
+      const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      if (!whatsappWindow) window.location.assign(whatsappUrl);
+
       localStorage.removeItem('unfinishedBuild');
-      setBuild({
-        title: '',
-        name: '',
-        email: '',
-        projectType: '',
-        pages: 4,
-        description: '',
-      });
+      setBuild({ title: '', name: '', email: '', phone: '', projectType: '', pages: 4, description: '' });
       setEstimate(null);
+      setPriceBreakdown(null);
+      setAiExplanation(null);
     } catch (error) {
-      console.error('Error adding document: ', error);
-      alert('Error saving build. Please try again.');
+      console.error('Error saving build:', error);
+      alert('Your request could not be saved. Please try again.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -307,7 +304,7 @@ function BuildPageContent() {
 
   const isScrolled = useScroll();
   return (
-    <Box h='100vh'>
+    <Box minH='100svh' h='auto' pb={6} overflowX='hidden'>
       <Flex
         justify='space-between'
         align='center'
@@ -316,9 +313,9 @@ function BuildPageContent() {
         backdropFilter={isScrolled ? 'blur(20px) brightness(40%)' : ''}
         background='transparent'
         zIndex='99'
-        paddingTop={5}
-        px={4}
-        height='12vh'>
+        paddingTop={2}
+        px={{ base: 3, md: 5 }}
+        height='58px'>
         <IconBtn
           icon={<FaArrowLeft />}
           onClick={() => router.back()}
@@ -327,7 +324,7 @@ function BuildPageContent() {
         />
 
         <Text
-          fontSize={{ base: 'xl', md: '2xl' }}
+          fontSize={{ base: 'md', md: 'lg' }}
           fontWeight='bold'
           fontFamily={'PoppinsSemi'}
           letterSpacing={'1px'}>
@@ -408,14 +405,14 @@ function BuildPageContent() {
         defaultValue='request'
         variant={'subtle'}
         colorPalette='brandGreen'
-        mx={3}
-        h={'88vh'}
+        mx={{ base: 2, md: 4 }}
+        h='auto'
         justifySelf='center'
         position='sticky'
-        top={'90px'}
-        borderTopRadius={30}
-        overflow='auto'
-        pb={10}>
+        top='58px'
+        borderTopRadius='lg'
+        overflow='visible'
+        pb={4}>
         <Tabs.List
           width='100%'
           maxW={'500px'}
@@ -424,21 +421,21 @@ function BuildPageContent() {
           alignItems='center'
           justifyContent='space-between'
           padding={1}
-          borderRadius='50px'
-          gap={2}
+          borderRadius='full'
+          gap={1}
           position='sticky'
           top={0}
-          mb={'10px'}
+          mb={3}
           backdropFilter={'blur(20px) brightness(40%)'}
           background='rgba(0, 0, 0, 0.5)'
           zIndex={999}>
           <Tabs.Trigger
             value='request'
-            fontSize='lg'
-            height='45px'
+            fontSize='sm'
+            height='36px'
             width='50%'
             justifyContent='center'
-            paddingInline='30px'
+            paddingInline={{ base: 3, md: 5 }}
             borderRadius={'30px'}
             fontWeight='bold'>
             <FaTools style={{ marginRight: '8px' }} /> Request
@@ -447,7 +444,7 @@ function BuildPageContent() {
             value='track'
             fontSize='lg'
             justifyContent='center'
-            height='45px'
+            height='36px'
             width='50%'
             paddingInline='30px'
             borderRadius={'30px'}
@@ -461,19 +458,19 @@ function BuildPageContent() {
           p={2}>
           <Flex
             direction={{ base: 'column', lg: 'row' }}
-            gap={8}>
+            gap={{ base: 4, lg: 6 }}>
             <Box
               flex={1}
               maxWidth={'700px'}
               lg={{
                 paddingInlineStart: '20px',
               }}>
-              <Field.Root mb={8}>
+              <Field.Root mb={4}>
                 <Field.Label
                   fontFamily={'PoppinsSemi'}
                   color='brandGreen.500'
                   fontWeight={'bold'}
-                  fontSize={20}>
+                  fontSize='sm'>
                   Title{' '}
                   <span
                     style={{
@@ -497,12 +494,10 @@ function BuildPageContent() {
                     width='max-content'
                     maxWidth='300px'
                     maxLength={50}
-                    fontSize={25}
+                    fontSize='md'
                     borderRadius='0'
                     placeholder='Enter project title '
-                    _placeholder={{
-                      fontSize: '20px',
-                    }}
+                    _placeholder={{ fontSize: 'sm' }}
                     _focus={{
                       borderBottom: '1px solid ',
                       borderColor: 'brandGreen.500',
@@ -518,7 +513,7 @@ function BuildPageContent() {
                     variant='flushed'
                     placeholder='Your Name (Required)*'
                     required
-                    _placeholder={{ fontSize: '16px', color: 'gray.400' }}
+                    _placeholder={{ fontSize: 'xs', color: 'gray.400' }}
                     borderBottom='1px solid'
                     borderColor='brandGreen.500'
                   />
@@ -658,10 +653,10 @@ function BuildPageContent() {
                   onClick={handleCheckEstimate}
                   loading={isLoading}
                   loadingText='Estimating...'
-                  borderRadius={18}
+                  borderRadius='md'
                   colorPalette={'brandGreen'}
-                  padding={6}
-                  paddingInline={8}
+                  padding={3}
+                  paddingInline={4}
                   background={'brandGreen.500'}
                   color='brandGreen.900'
                   fontWeight={'bold'}
@@ -690,7 +685,7 @@ function BuildPageContent() {
                   }}
                   id='estimate'>
                   <Text
-                    fontSize='2xl'
+                    fontSize='lg'
                     fontWeight='bold'>
                     Your Estimate: {fmtUSDestimate} (
                     {convertedEstimate && convertedEstimate})
@@ -704,35 +699,28 @@ function BuildPageContent() {
                     overflow={'hidden'}>
                     {build.description}
                   </Text>
-                  <Text mt={6}>
+                  <Text mt={3}>
                     You&apos;re {verb} a {build.projectType} with these
                     features:
                   </Text>
                   <Box mt={2}>
                     <Text
                       fontWeight='bold'
-                      fontSize={21}
+                      fontSize='sm'
                       marginBottom={1}
                       fontFamily={'PoppinsMed'}
                       letterSpacing={'0.6px'}>
                       Price Breakdown:
                     </Text>
-                    {priceBreakdown &&
+                    <Button size='xs' variant='ghost' onClick={() => setShowEstimateDetails(value => !value)}>
+                      {showEstimateDetails ? 'Hide breakdown' : 'View price breakdown'}
+                    </Button>
+                    {showEstimateDetails && priceBreakdown &&
                       Object.entries(priceBreakdown).map(([key, value]) => (
-                        <Text key={key}>
-                          <span
-                            style={{
-                              letterSpacing: '0.5px',
-                              fontWeight: 'bold',
-                            }}>
-                            {key.toUpperCase()}
-                          </span>
-                          :{' '}
-                          {new Intl.NumberFormat('en-US', {
-                            style: 'currency',
-                            currency: 'USD',
-                          }).format(value)}
-                        </Text>
+                        <Flex key={key} justify='space-between' gap={3} fontSize='xs' py={1}>
+                          <Text textTransform='capitalize'>{key}</Text>
+                          <Text fontWeight='medium'>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)}</Text>
+                        </Flex>
                       ))}
                   </Box>
 
@@ -746,9 +734,9 @@ function BuildPageContent() {
                     _disabled={{
                       background: 'grey',
                     }}
-                    padding={6}
-                    paddingInline={12}
-                    onClick={handleFinishBuild}>
+                    padding={3}
+                    paddingInline={5}
+                    onClick={handleFinishBuild} loading={isLoading} loadingText='Saving request...'>
                     Finish Build
                   </Button>
                 </Box>
@@ -770,7 +758,7 @@ function BuildPageContent() {
           p={2}>
           <Container maxW='container.md'>
             <VStack
-              gap={8}
+              gap={4}
               align='stretch'
               bg='whiteAlpha.50'
               p={'10px'}
@@ -802,7 +790,7 @@ function BuildPageContent() {
                   borderColor='brandGreen.500/30'
                   borderRadius='xl'
                   paddingInline={3}
-                  size='lg'
+                  size='md'
                   _focus={{ borderColor: 'brandGreen.500' }}
                 />
                 <Button
@@ -822,9 +810,9 @@ function BuildPageContent() {
               {trackedBuild && (
                 <VStack
                   align='stretch'
-                  gap={6}
-                  mt={6}
-                  p={6}
+                  gap={3}
+                  mt={3}
+                  p={3}
                   bg='blackAlpha.400'
                   borderRadius='2xl'
                   border='1px solid'
@@ -864,7 +852,7 @@ function BuildPageContent() {
 
                   <SimpleGrid
                     columns={2}
-                    gap={6}>
+                    gap={3}>
                     <VStack
                       align='start'
                       gap={1}>
@@ -936,7 +924,7 @@ function BuildPageContent() {
                         align='center'
                         flex={1}>
                         <Box
-                          p={3}
+                          p={2}
                           borderRadius='full'
                           bg={
                             trackedBuild.status ? 'brandGreen.500' : 'gray.700'
@@ -960,7 +948,7 @@ function BuildPageContent() {
                         align='center'
                         flex={1}>
                         <Box
-                          p={3}
+                          p={2}
                           borderRadius='full'
                           bg={
                             (
