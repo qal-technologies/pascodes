@@ -29,7 +29,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { estimatePrice } from '@/lib/price-estimator';
 import { convertCurrency } from '@/lib/currency-converter';
 import { db } from '@/lib/firebase';
-import { collection, addDoc, query, where, getDocs, doc, getDoc, writeBatch } from 'firebase/firestore';
+import { collection, doc, getDoc, writeBatch } from 'firebase/firestore';
 import IconBtn from '@/components/buttons/IconBtn';
 import { BiEnvelope } from 'react-icons/bi';
 import { useScroll } from '@/hooks/useScroll';
@@ -544,7 +544,7 @@ function BuildPageContent() {
                     width='max-content'
                     maxWidth='220px'
                     variant='flushed'
-                    placeholder='WhatsApp number (Optional)'
+                    placeholder='WhatsApp number (+country code)'
                     _placeholder={{ fontSize: 'xs', color: 'gray.400' }}
                     borderBottom='1px solid'
                     borderColor='brandGreen.500'
