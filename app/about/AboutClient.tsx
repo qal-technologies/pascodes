@@ -16,12 +16,12 @@ export default function AboutPage () {
   return (
     <Box minH="100vh" bg="black" color="white">
       <Navbar />
-      <Container maxW="container.xl" pt={'150px'} pb={20} alignSelf='center' placeItems='center' justifySelf={'center'} >
+      <Container maxW="container.xl" pt={{ base: '5.5rem', md: '6.5rem' }} pb={20} alignSelf='center' placeItems='center' justifySelf={'center'} >
         
-        <VStack gap={12} align="stretch" width='90%'>
+        <VStack gap={{ base: 5, md: 7 }} align="stretch" width='90%'>
             {/* Hero Section */}
-            <SimpleGrid columns={{base: 1, md: 2}} gap={10} alignItems="center" justifyContent={'space-evenly'}>
-              <VStack align="start" gap={6} mb={2}>
+            <SimpleGrid columns={{base: 1, md: 2}} gap={{ base: 4, md: 6 }} alignItems="center" justifyContent={'space-evenly'}>
+              <VStack align="start" gap={4} mb={2}>
                 <Box mb={1}>
                   <Text color="brandGreen.500" fontWeight="bold" letterSpacing="widest" textTransform="uppercase" mb={1}>
                     The Story Behind
@@ -80,9 +80,9 @@ export default function AboutPage () {
             <Separator borderColor="whiteAlpha.100" />
 
             {/* Experience & Education Section */}
-            <SimpleGrid columns={{base: 1, lg: 2}} gap={12}>
+            <SimpleGrid columns={{base: 1, lg: 2}} gap={{ base: 5, md: 7 }}>
               {/* Experience */}
-              <VStack align="start" gap={8}>
+              <VStack align="start" gap={{ base: 4, md: 5 }}>
                 <HStack gap={3}>
                   <Box p={2} bg="brandGreen.500/10" borderRadius="lg">
                   <FaBriefcase color="var(--chakra-colors-brandGreen-500)" size={22} />
@@ -90,7 +90,7 @@ export default function AboutPage () {
                 <Heading size="xl" fontFamily="PoppinsSemi" fontSize={{base: '2xl', md: '3xl'}}>Professional Experience</Heading>
                 </HStack>
 
-                <VStack align="start" gap={6} width="full">
+                <VStack align="start" gap={4} width="full">
                   {[
                     {
                       role: "Frontend Engineer & UI Designer",
@@ -114,7 +114,7 @@ export default function AboutPage () {
                       tags: ['React', 'React Native', 'TypeScript', 'Firebase', 'Node.js', 'Figma',]
                     },
                   ].map((exp, i) => (
-                    <Box key={i} width="full" p={6} bg="whiteAlpha.50" borderRadius="xl" border="1px solid" borderColor="whiteAlpha.100" className="hover-lift">
+                    <Box key={i} width="full" p={4} bg="whiteAlpha.50" borderRadius="xl" border="1px solid" borderColor="whiteAlpha.100" className="hover-lift">
                       <HStack justify="space-between" mb={2}>
                         <Text color="brandGreen.500" fontWeight="bold" fontSize="sm">{exp.period}</Text>
                         <Text color="gray.500" fontSize="xs">{exp.company}</Text>
@@ -134,7 +134,7 @@ export default function AboutPage () {
               </VStack>
 
               {/* Education */}
-              <VStack align="start" gap={8}>
+              <VStack align="start" gap={{ base: 4, md: 5 }}>
                 <HStack gap={3}>
                   <Box p={2} bg="blue.500/10" borderRadius="lg">
                   <FaGraduationCap color="var(--chakra-colors-blue-500)" size={22} />
@@ -142,7 +142,7 @@ export default function AboutPage () {
                 <Heading size="xl" fontFamily="PoppinsSemi" fontSize={{base: '2xl', md: '3xl'}}>Academic Background</Heading>
                 </HStack>
 
-                <VStack align="start" gap={6} width="full">
+                <VStack align="start" gap={4} width="full">
                   {[
                     {
                       degree: "B.Sc. in Med. Lab. Science",
@@ -157,7 +157,7 @@ export default function AboutPage () {
                       desc: "Intensive training in modern web and mobile technologies, focusing on FERN stack and cloud integrations."
                     }
                   ].map((edu, i) => (
-                    <Box key={i} width="full" p={6} bg="whiteAlpha.50" borderRadius="xl" border="1px solid" borderColor="whiteAlpha.100" className="hover-lift">
+                    <Box key={i} width="full" p={4} bg="whiteAlpha.50" borderRadius="xl" border="1px solid" borderColor="whiteAlpha.100" className="hover-lift">
                       <HStack justify="space-between" mb={2}>
                         <Text color="blue.400" fontWeight="bold" fontSize="sm">{edu.period}</Text>
                         <Text color="gray.500" fontSize="xs">{edu.school}</Text>
@@ -184,14 +184,14 @@ export default function AboutPage () {
           <StatsSection />
 
             {/* Vision Section */}
-            <SimpleGrid columns={{base: 1, md: 2}} gap={10}>
-              <Box p={8} bg="gray.900" borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.100">
+            <SimpleGrid columns={{base: 1, md: 2}} gap={{ base: 4, md: 6 }}>
+              <Box p={{ base: 3, md: 5 }} bg="gray.900" borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.100">
                 <Heading size="md" mb={4} color="brandGreen.400">Our Vision</Heading>
                 <Text color="gray.400">
                   To bridge the gap between imagination and reality by providing developers and businesses with the tools and knowledge they need to succeed in the digital age.
                 </Text>
               </Box>
-              <Box p={8} bg="gray.900" borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.100">
+              <Box p={{ base: 3, md: 5 }} bg="gray.900" borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.100">
                 <Heading size="md" mb={4} color="blue.400">The Mission</Heading>
                 <Text color="gray.400">
                   Empowering the next generation of coders through high-quality resources, transparent collaboration, and innovative software solutions.
