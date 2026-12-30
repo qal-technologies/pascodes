@@ -265,6 +265,7 @@ function BuildPageContent() {
         title: '',
         name: '',
         email: '',
+        phone: '',
         projectType: '',
         pages: 4,
         description: '',
