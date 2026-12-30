@@ -44,10 +44,10 @@ export default function PartnershipSection () {
                     borderRadius={'50%'}
                 />
 
-                <SimpleGrid columns={{base: 1, md: 2}} gap={10}>
+                <SimpleGrid columns={{base: 1, md: 2}} gap={{ base: 4, md: 6 }}>
                     <Reveal delay={0.2} glow>
                         <VStack
-                            p={10}
+                            p={{ base: 4, md: 6 }}
                             borderRadius="2xl"
                             align="start"
                             borderLeft="10px solid"
@@ -86,7 +86,7 @@ export default function PartnershipSection () {
 
                     <Reveal delay={0.4} glow>
                         <VStack
-                            p={10}
+                            p={{ base: 4, md: 6 }}
                             borderRadius="2xl"
                             align="start"
                             borderLeft="10px solid"
@@ -163,7 +163,7 @@ export default function PartnershipSection () {
                     >
                         <Box
                             bg="blackAlpha.900"
-                            p={8}
+                            p={{ base: 3, md: 5 }}
                             borderRadius="2xl"
                             maxW="400px"
                             w="full"
@@ -205,7 +205,7 @@ export default function PartnershipSection () {
                                     color='black'
                                     colorPalette="brandGreen.500"
                                     onClick={() => handleContact("whatsapp")}
-                                    gap={10}
+                                    gap={{ base: 4, md: 6 }}
                                     _hover={{bg: 'brandGreen.500'}}
                                 >
                                     <FaWhatsapp/>
@@ -216,7 +216,7 @@ export default function PartnershipSection () {
                                     color='black'
                                     colorPalette="brandGreen.500"
                                     fontFamily={'PoppinsSemi'}
-                                    gap={10}
+                                    gap={{ base: 4, md: 6 }}
                                     onClick={() => handleContact("email")}
                                     _hover={{bg:'brandGreen.500'}}
                                 >
