@@ -470,9 +470,7 @@ function BuildPageContent() {
             <Box
               flex={1}
               maxWidth={'700px'}
-              lg={{
-                paddingInlineStart: '20px',
-              }}>
+              paddingInlineStart={{ base: 0, lg: '20px' }}>
               <Field.Root mb={4}>
                 <Field.Label
                   fontFamily={'PoppinsSemi'}
@@ -663,16 +661,12 @@ function BuildPageContent() {
               flex={1}
               borderLeft={{ base: 'none', lg: '1px solid grey' }}
               borderColor={'brandGreen.500'}
-              lg={{
-                paddingInlineStart: '20px',
-              }}>
+              paddingInlineStart={{ base: 0, lg: '20px' }}>
               {estimate ?
                 <Box
-                  base={{
-                    borderTop: '1px solid grey',
-                    borderTopColor: 'brandGreen.500',
-                    paddingTop: '20px',
-                  }}
+                  borderTop={{ base: '1px solid', lg: 'none' }}
+                  borderTopColor='brandGreen.500'
+                  paddingTop={{ base: '20px', lg: 0 }}
                   id='estimate'>
                   <Text
                     fontSize='lg'
