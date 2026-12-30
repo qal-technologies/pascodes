@@ -15,7 +15,7 @@ function loadTypeScript(relativePath, dependencies = {}) {
   const output = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
-  const module = { exports: {} };
+  const compiledModule = { exports: {} };
   const localRequire = (specifier) => {
     if (Object.hasOwn(dependencies, specifier)) return dependencies[specifier];
     throw new Error(`Unexpected dependency "${specifier}" in ${relativePath}`);
@@ -24,8 +24,8 @@ function loadTypeScript(relativePath, dependencies = {}) {
     `(function(exports, require, module, __filename, __dirname) { ${output}\n})`,
     { console, Math, Object, RegExp },
     { filename: relativePath },
-  )(module.exports, localRequire, module, filename, path.dirname(filename));
-  return module.exports;
+  )(compiledModule.exports, localRequire, compiledModule, filename, path.dirname(filename));
+  return compiledModule.exports;
 }
 
 const siteConfig = loadTypeScript("lib/site-config.ts");
