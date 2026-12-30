@@ -21,8 +21,8 @@ interface BlogData {
 interface BlogModalProps {
     open: boolean;
     onClose: () => void;
-    blog: BlogData;
-    setBlog: (blog: BlogData) => void;
+    blog: Partial<BlogData>;
+    setBlog: (blog: Partial<BlogData>) => void;
     onSave: () => void;
     isEditing: boolean;
 }
