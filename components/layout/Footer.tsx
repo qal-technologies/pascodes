@@ -27,7 +27,7 @@ export default function Footer () {
       <Container maxW="container.xl">
         <SimpleGrid columns={{base: 1, md: 2, lg: 4}} gap={11} mb={16}>
           {/* Brand Section */}
-          <VStack align="start" gap={8} mb={4}>
+          <VStack align="start" gap={{ base: 4, md: 5 }} mb={4}>
             <HStack gap={3}>
               <Box position="relative">
                 <NextImage
@@ -142,7 +142,7 @@ export default function Footer () {
           <Text fontSize="sm">
             &copy; 2025 - {currentYear} PoshCodes.
           </Text>
-          <HStack gap={6}>
+          <HStack gap={4}>
             <FooterLink href="/privacy" fontSize="xs">Privacy Policy</FooterLink>
             <FooterLink href="/terms" fontSize="xs">Terms of Service</FooterLink>
           </HStack>
