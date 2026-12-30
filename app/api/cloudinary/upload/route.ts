@@ -39,8 +39,8 @@ export async function POST(req: NextRequest) {
       url: data.secure_url,
       public_id: data.public_id,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Cloudinary upload error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: (error instanceof Error ? error.message : "Unexpected server error") }, { status: 500 });
   }
 }
