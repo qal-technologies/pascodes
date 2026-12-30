@@ -188,7 +188,7 @@ export default function Banner() {
         <Flex
           wrap={'wrap'}
           gap={4}
-          marginTop={8}
+          marginTop={{ base: 3, md: 5 }}
           width={'100%'}
           paddingBlock={3}
           justifyContent={{ base: 'center', lg: 'flex-start' }}>
