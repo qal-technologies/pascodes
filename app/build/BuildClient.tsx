@@ -530,6 +530,19 @@ function BuildPageContent() {
                     borderBottom='1px solid'
                     borderColor='brandGreen.500'
                   />
+                  <Input
+                    name='phone'
+                    type='tel'
+                    value={build.phone}
+                    onChange={handleChange}
+                    width='max-content'
+                    maxWidth='220px'
+                    variant='flushed'
+                    placeholder='WhatsApp number (Optional)'
+                    _placeholder={{ fontSize: 'xs', color: 'gray.400' }}
+                    borderBottom='1px solid'
+                    borderColor='brandGreen.500'
+                  />
                   {build.projectType && (
                     <Tag.Root
                       ml={2}
