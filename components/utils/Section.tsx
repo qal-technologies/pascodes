@@ -1,6 +1,6 @@
 "use client";
 
-import {Box} from '@chakra-ui/react';
+import {Box, type BoxProps} from '@chakra-ui/react';
 import React from 'react';
 
 export interface SectionProp {
@@ -8,12 +8,12 @@ export interface SectionProp {
     direction?: 'row' | 'column';
     wrap?: boolean;
     bgColor?: string;
-    padding?: number | string;
+    padding?: BoxProps['padding'];
     id?: string;
-    py?: number | string;
-    px?: number | string;
-    pt?: number | string;
-    pb?: number | string;
+    py?: BoxProps['py'];
+    px?: BoxProps['px'];
+    pt?: BoxProps['pt'];
+    pb?: BoxProps['pb'];
     type?: 'roundedTop' | 'rounded' | 'plain' | 'roundedBottom';
 }
 export default function Section ({children, direction = 'column', wrap = true, bgColor, padding = 10, py, px, pt, pb, type = 'plain', id}: SectionProp) {
