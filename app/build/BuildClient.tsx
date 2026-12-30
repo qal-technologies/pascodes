@@ -59,7 +59,8 @@ const useUnfinishedBuild = () => {
       const savedBuild = localStorage.getItem('unfinishedBuild');
       if (savedBuild) {
         try {
-          return JSON.parse(savedBuild);
+          const parsed = JSON.parse(savedBuild) as Partial<buildProps>;
+          return { title: '', name: '', email: '', phone: '', projectType: '', pages: 4, description: '', ...parsed };
         } catch (error) {
           console.error('Failed to parse unfinished build:', error);
         }
