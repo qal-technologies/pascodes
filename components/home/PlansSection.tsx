@@ -33,7 +33,7 @@ export default function PlansSection() {
     const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
     const data = await res.json();
 
-    const parsedAmount = parseFloat(amount);
+    const parsedAmount = Number(amount);
     const convertedAmount = data.rates.NGN * parsedAmount;
 
     // console.log(currency);
