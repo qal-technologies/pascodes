@@ -1208,12 +1208,7 @@ export default function AdminDashboard () {
                     setBlog={(blog) => {
                         if (selectedBlog) setSelectedBlog({ ...selectedBlog, ...blog });
                         else setNewBlog((current) => ({
-                            id: current?.id ?? "",
-                            title: current?.title ?? "",
-                            excerpt: current?.excerpt ?? "",
-                            image: current?.image ?? "",
-                            date: current?.date ?? null,
-                            slug: current?.slug ?? "",
+                            ...(current ?? { id: "", title: "", excerpt: "", image: "", date: null, slug: "" }),
                             ...blog,
                         }));
                     }}
@@ -1452,7 +1447,7 @@ export default function AdminDashboard () {
                                                         colorPalette="cyan"
                                                         checked={section.videoType === 'youtube'}
                                                         onCheckedChange={async ({checked}) => {
-                                                            const type = checked ? 'youtube' : 'upload';
+                                                            const type: CourseSection['videoType'] = checked ? 'youtube' : 'upload';
                                                             const update = (s: CourseSection) => s.id === section.id ? {...s, videoType: type} : s;
                                                             if(selectedCourse) setSelectedCourse({...selectedCourse, sections: selectedCourse.sections?.map(update)});
                                                             else setNewCourse({...newCourse, sections: newCourse.sections?.map(update)});
