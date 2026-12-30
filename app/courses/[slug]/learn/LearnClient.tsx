@@ -21,9 +21,23 @@ import ContentProtector from "@/components/utils/ContentProtector";
 import { FaPlayCircle, FaCheckCircle, FaFilePdf, FaQuestionCircle, FaArrowLeft } from "react-icons/fa";
 import Link from "next/link";
 
-interface LearnClientProps {
-  course: any;
+interface CourseResource { title: string; url: string; }
+interface CourseQuiz { question: string; options: string[]; answer: string; }
+interface CourseSection {
+  id: string;
+  title: string;
+  description?: string;
+  videoUrl?: string;
+  videoType?: "upload" | "youtube";
+  resources?: CourseResource[];
+  quizzes?: CourseQuiz[];
 }
+interface CourseData {
+  slug?: string;
+  title?: string;
+  sections?: CourseSection[];
+}
+interface LearnClientProps { course: CourseData; }
 
 export default function LearnClient({ course }: LearnClientProps) {
   const sections = course?.sections || [
@@ -62,7 +76,7 @@ export default function LearnClient({ course }: LearnClientProps) {
 
   const handleQuizSubmit = () => {
     let score = 0;
-    activeSection.quizzes?.forEach((q: any, i: number) => {
+    activeSection.quizzes?.forEach((q: CourseQuiz, i: number) => {
       if (selectedQuizAnswers[i] === q.answer) score++;
     });
     setQuizScore(score);
@@ -150,7 +164,7 @@ export default function LearnClient({ course }: LearnClientProps) {
                     Lesson Documents & PDFs
                   </Heading>
                   <VStack align="stretch" gap={3}>
-                    {activeSection.resources.map((res: any, idx: number) => (
+                    {activeSection.resources.map((res: CourseResource, idx: number) => (
                       <HStack key={idx} justify="space-between" p={3} bg="blackAlpha.400" borderRadius="lg">
                         <HStack gap={3}>
                           <FaFilePdf color="#E53E3E" size={20} />
@@ -171,7 +185,7 @@ export default function LearnClient({ course }: LearnClientProps) {
                   <Heading size="sm" color="brandGreen.400" mb={4}>
                     Lesson Assessment & Quiz
                   </Heading>
-                  {activeSection.quizzes.map((quiz: any, qIdx: number) => (
+                  {activeSection.quizzes.map((quiz: CourseQuiz, qIdx: number) => (
                     <VStack key={qIdx} align="start" gap={3} mb={6}>
                       <Text fontWeight="bold" color="white">
                         Q{qIdx + 1}: {quiz.question}
@@ -212,7 +226,7 @@ export default function LearnClient({ course }: LearnClientProps) {
               Course Content
             </Heading>
             <VStack align="stretch" gap={2}>
-              {sections.map((sec: any, idx: number) => {
+              {sections.map((sec: CourseSection, idx: number) => {
                 const isActive = idx === activeSectionIndex;
                 const isDone = completedSections.includes(sec.id);
                 return (
