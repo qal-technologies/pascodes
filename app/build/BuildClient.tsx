@@ -112,7 +112,7 @@ function BuildPageContent() {
   );
 
   const [trackId, setTrackId] = useState('');
-  const [trackedBuild, setTrackedBuild] = useState<any>(null);
+  const [trackedBuild, setTrackedBuild] = useState<Record<string, unknown> | null>(null);
   const [showEstimateDetails, setShowEstimateDetails] = useState(false);
   const [isTrackLoading, setIsTrackLoading] = useState(false);
 
