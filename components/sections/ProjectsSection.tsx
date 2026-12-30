@@ -18,7 +18,7 @@ import { Reveal } from '../utils/Reveal';
 export default function ProjectsSection() {
   return (
     <Box
-      py={{ base: 20, md: 32 }}
+      py={{ base: 12, md: 18 }}
       bg='black'
       position='relative'
       overflow='hidden'
@@ -41,7 +41,7 @@ export default function ProjectsSection() {
           gradientFrom={'red'}
           gradientTo={'gold'}
           position='absolute'
-          top={20}
+          top={{ base: 5, md: 8 }}
           left={0}
           right={0}
           opacity={0.25}
@@ -52,7 +52,7 @@ export default function ProjectsSection() {
           mb={16}
           gap={4}>
           <Heading
-            fontSize={{ base: '3xl', md: '5xl' }}
+            fontSize={{ base: '2xl', md: '3xl' }}
             textAlign='center'
             color='white'
             fontFamily='PoppinsSemi'>
@@ -61,7 +61,7 @@ export default function ProjectsSection() {
               as='span'
               color='brandGreen.500'
               className='neon-text'
-              fontSize={{ base: '3xl', md: '5xl' }}
+              fontSize={{ base: '2xl', md: '3xl' }}
               fontFamily='PoppinsSemi'>
               Demos
             </Text>
@@ -79,7 +79,7 @@ export default function ProjectsSection() {
 
         <SimpleGrid
           columns={{ base: 1, md: 3 }}
-          gap={10}
+          gap={{ base: 4, md: 6 }}
           mb={16}
           justifyContent={'space-evenly'}
           px={{ base: 4, lg: 8 }}>
