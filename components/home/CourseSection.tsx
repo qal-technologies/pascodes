@@ -49,7 +49,7 @@ export default function CourseSection () {
     const isPurchased = purchasedCourses.includes("master-modern-web-development") || purchasedCourses.includes("js-mastery");
 
     return (
-        <Box py={40} bg="black" position="relative" overflow="hidden" id='course-section'>
+        <Box py={{ base: 20, md: 28 }} px={{ base: 4, md: 6 }} bg="black" position="relative" overflow="hidden" id='course-section'>
             <WaitlistModal
                 isOpen={isWaitlistOpen}
                 onClose={() => setIsWaitlistOpen(false)}
@@ -70,7 +70,7 @@ export default function CourseSection () {
                 zIndex={0}
             />
 
-            <Container alignSelf='center' maxW="container.xl" placeItems='center' justifySelf={'center'} zIndex={9} position="relative">
+            <Container alignSelf='center' maxW="container.xl" w="full" placeItems='center' justifySelf={'center'} zIndex={9} position="relative">
                 <Box mb={16} textAlign="center">
                     <Heading
                         color="white"
@@ -96,7 +96,7 @@ export default function CourseSection () {
                     overflow="hidden"
                     border="1px solid"
                     borderColor="whiteAlpha.200"
-                    width="90%"
+                    width="full"
                     maxW="5xl"
                     position="relative"
                     boxShadow="2xl"
@@ -172,11 +172,11 @@ export default function CourseSection () {
                                 </Badge>
                             </HStack>
 
-                            <Heading size="2xl" color="white" mb={4} lineHeight="short">
+                            <Heading fontSize={{ base: "xl", sm: "2xl", md: "3xl" }} color="white" mb={4} lineHeight="1.2">
                                 {courseData.title}
                             </Heading>
 
-                            <Text color="gray.400" mb={8} fontSize="lg" lineHeight="tall">
+                            <Text color="gray.400" mb={8} fontSize={{ base: "sm", md: "md" }} lineHeight="1.75">
                                 {courseData.description}
                             </Text>
 
