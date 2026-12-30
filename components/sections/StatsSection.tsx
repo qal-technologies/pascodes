@@ -34,7 +34,7 @@ const Counter = ({value, duration = 2}: {value: number, duration?: number}) => {
 
 const StatItem = ({icon, label, value, suffix = " +"}: {icon: any, label: string, value: number, suffix?: string}) => (
     <VStack 
-        p={8} 
+        p={{ base: 3, md: 5 }} 
         bg="whiteAlpha.50" 
         borderRadius="3xl" 
         border="1px solid" 
@@ -94,7 +94,7 @@ export default function StatsSection () {
                         </Text>
                     </VStack>
 
-                    <SimpleGrid columns={{base: 1, md: 3}} gap={10} w="full" px={10}>
+                    <SimpleGrid columns={{base: 1, md: 3}} gap={{ base: 4, md: 6 }} w="full" px={10}>
                         <StatItem icon={FaCode} label="Projects Completed" value={150} />
                         <StatItem icon={FaUsers} label="Happy Clients" value={85} />
                         <StatItem icon={FaStar} label="Average Rating" value={5} suffix="/5" />
