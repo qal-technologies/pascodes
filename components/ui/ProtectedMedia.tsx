@@ -18,6 +18,7 @@ export default function ProtectedMedia({
   if (type === "video") {
     return (
       <video
+        src={src}
         controls={controls}
         controlsList="nodownload noremoteplayback"
         disablePictureInPicture
@@ -31,7 +32,6 @@ export default function ProtectedMedia({
   if (type === "pdf") {
     return (
       <iframe
-        ref={mediaRef}
         src={src}
         title="Protected Document"
         className={className}
@@ -42,7 +42,6 @@ export default function ProtectedMedia({
 
   return (
     <img
-      ref={mediaRef}
       src={src}
       alt={alt}
       onContextMenu={(e) => e.preventDefault()}
