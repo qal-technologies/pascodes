@@ -37,6 +37,16 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+    match /build_tracking/{buildId} {
+      // Only direct document lookups are public; collection listing remains admin-only.
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly([
+        "buildId", "title", "projectType", "status", "createdAt"
+      ]) && request.resource.data.status == "pending";
+      allow update, delete: if isAdmin();
+    }
+
     match /builds/{buildId} {
       allow create: if true;
       allow read, update, delete: if isAdmin();
