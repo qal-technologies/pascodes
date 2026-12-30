@@ -5,7 +5,7 @@ import {motion} from "framer-motion";
 
 const MotionBox = motion.create(Box);
 
-interface IconBtnProps extends BoxProps {
+interface IconBtnProps extends Omit<BoxProps, 'onClick'> {
   withLink?: string;
   icon: React.ReactNode;
   animate?: boolean;
