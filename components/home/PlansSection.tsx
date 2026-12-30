@@ -95,9 +95,9 @@ export default function PlansSection() {
 
   return (
     <Box
-      py={40}
-      pt={55}
-      px={{ base: 6, md: 12 }}
+      py={{ base: 20, md: 28 }}
+      pt={{ base: 16, md: 24 }}
+      px={{ base: 4, sm: 6, md: 10 }}
       bg='brandNavy.900'
       key='plans'
       id='pricing-section'
@@ -136,7 +136,7 @@ export default function PlansSection() {
         zIndex={99}>
         <Reveal width='100%'>
           <Text
-            fontSize={{ base: '3xl', md: '5xl' }}
+            fontSize={{ base: '2xl', sm: '3xl', md: '4xl' }}
             fontWeight='bold'
             color='brandGreen.500'
             fontFamily='PoppinsSemi'
@@ -149,7 +149,7 @@ export default function PlansSection() {
           delay={0.4}
           width='100%'>
           <Text
-            fontSize={{ base: 'md', md: 'xl' }}
+            fontSize={{ base: 'sm', md: 'md', lg: 'lg' }}
             color='gray.200'
             maxW='4xl'
             mb={16}
