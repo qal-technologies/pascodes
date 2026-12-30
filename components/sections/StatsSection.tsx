@@ -65,7 +65,7 @@ const StatItem = ({icon, label, value, suffix = " +"}: {icon: any, label: string
 
 export default function StatsSection () {
     return (
-        <Box py={24} bg="background" position="relative" overflow="hidden" minW={'100vw'} placeSelf={'center'} id='stats-section'>
+        <Box py={{ base: 12, md: 18 }} bg="background" position="relative" overflow="hidden" w='full' minW='0' placeSelf={'center'} id='stats-section'>
             {/* Background Glow */}
             <Box
                 position="absolute"
