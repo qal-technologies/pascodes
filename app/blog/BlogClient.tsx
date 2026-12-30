@@ -13,7 +13,7 @@ export default function BlogPage () {
     <Scrollable>
       <Navbar />
 
-      <Box width={'100%'} padding={'11vh'} />
+      <Box width={'100%'} padding={{ base: '5.5rem', md: '6.5rem' }} />
 
       <Reveal width='100%'>
         <BlogSection />
