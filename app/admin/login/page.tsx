@@ -20,7 +20,17 @@ export default function AdminLoginPage () {
         e.preventDefault();
         setLoading(true);
         try {
-            await signInWithEmailAndPassword(auth, email, password);
+            const credential = await signInWithEmailAndPassword(auth, email, password);
+            const adminDoc = await getDoc(doc(db, "users", credential.user.uid));
+            if (!adminDoc.exists() || adminDoc.data()?.role !== "admin") {
+                await auth.signOut();
+                toaster.create({
+                    title: "Access Denied",
+                    description: "This account is not authorized for administrator access.",
+                    type: "error"
+                });
+                return;
+            }
             toaster.create({
                 title: "Welcome back!",
                 description: "Successfully logged into Admin Dashboard.",
@@ -51,9 +61,7 @@ export default function AdminLoginPage () {
             if (user) {
                 const docRef = doc(db, "users", user.uid);
                 const docSnap = await getDoc(docRef);
-                if (docSnap.exists()) {
-                    const userData : {role: string} = docSnap.data() as {role: string};
-                    if (userData.role !== "admin") {
+                if (!docSnap.exists() || docSnap.data()?.role !== "admin") {
                         await auth.signOut();
                         toaster.create({
                             title: "Access Denied",
@@ -63,6 +71,14 @@ export default function AdminLoginPage () {
                         return;
                     }
                 }
+            } else {
+                await auth.signOut();
+                toaster.create({
+                    title: "Access Denied",
+                    description: "Administrator verification failed.",
+                    type: "error"
+                });
+                return;
             }
             toaster.create({
                 title: "Welcome back!",
