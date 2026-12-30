@@ -59,19 +59,19 @@ export default function TestimonialSection ({page}: {page?: string;}) {
 
             <Container alignSelf='center' maxW="container.xl" placeItems='center' justifySelf={'center'} zIndex={11} position="relative">
                 <Reveal width="100%">
-                    <VStack mb={20} gap={6} textAlign="center" maxW="3xl" mx="auto">
+                    <VStack mb={20} gap={4} textAlign="center" maxW="3xl" mx="auto">
                         <Text color="brandGreen.500" fontWeight="bold" letterSpacing="widest" textTransform="uppercase">
                             Trust & Commitment
                         </Text>
                         <Heading
-                            fontSize={{base: "3xl", md: "5xl"}}
+                            fontSize={{base: "2xl", md: "3xl"}}
                             color="white"
                             fontWeight="bold"
                             lineHeight="shorter"
                             px={2}
                             fontFamily='PoppinsSemi'
                         >
-                            Building <Text as="span" color="brandGreen.500" className="neon-text" fontSize={{base: "3xl", md: "5xl"}}
+                            Building <Text as="span" color="brandGreen.500" className="neon-text" fontSize={{base: "2xl", md: "3xl"}}
                                 fontFamily='PoppinsSemi'>Relationships</Text>, Not Just Code.
                         </Heading>
                         <Text color="gray.400" fontSize="lg" lineHeight="tall" px={2}>
@@ -101,11 +101,11 @@ export default function TestimonialSection ({page}: {page?: string;}) {
                     </VStack>
                 </Reveal>
 
-                <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={8} p={4} zIndex={2}>
+                <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={{ base: 4, md: 5 }} p={4} zIndex={2}>
                     {testimonials.map((t, i) => (
                         <Reveal key={i} delay={0.1 * i}>
                             <Box
-                                p={8}
+                                p={{ base: 3, md: 5 }}
                                 borderRadius="2xl"
                                 bg="whiteAlpha.50"
                                 border="1px solid"
