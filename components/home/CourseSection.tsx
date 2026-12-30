@@ -49,7 +49,7 @@ export default function CourseSection () {
     const isPurchased = purchasedCourses.includes("master-modern-web-development") || purchasedCourses.includes("js-mastery");
 
     return (
-        <Box py={{ base: 20, md: 28 }} px={{ base: 4, md: 6 }} bg="black" position="relative" overflow="hidden" id='course-section'>
+        <Box py={{ base: 12, md: 18 }} px={{ base: 4, md: 6 }} bg="black" position="relative" overflow="hidden" id='course-section'>
             <WaitlistModal
                 isOpen={isWaitlistOpen}
                 onClose={() => setIsWaitlistOpen(false)}
@@ -79,10 +79,10 @@ export default function CourseSection () {
                         textAlign={'center'}
                         mb={6}
                         fontWeight="bold"
-                        fontSize={{base: "3xl", md: "5xl"}}
+                        fontSize={{base: "2xl", md: "3xl"}}
                     >
                         Learn with <Text as="span" color="brandGreen.500" className="neon-text"
-                            fontSize={{base: "3xl", md: "5xl"}}
+                            fontSize={{base: "2xl", md: "3xl"}}
                             fontFamily='PoppinsSemi'>PoshCodes</Text>
                     </Heading>
                     <Text color="gray.400" fontSize="lg">
@@ -130,11 +130,11 @@ export default function CourseSection () {
                                 </SimpleGrid>
                             </Box>
 
-                            <Box zIndex={2} textAlign="center" p={8}>
+                            <Box zIndex={2} textAlign="center" p={{ base: 3, md: 5 }}>
                                 <Box
                                     bg="blackAlpha.600"
                                     backdropFilter="blur(10px)"
-                                    p={6}
+                                    p={4}
                                     borderRadius="2xl"
                                     border="1px solid"
                                     borderColor="brandGreen.500/50"
@@ -181,7 +181,7 @@ export default function CourseSection () {
                             </Text>
 
                             {/* Details Grid */}
-                            <SimpleGrid columns={{sm: 1, base: 2}} gap={6} mb={8}>
+                            <SimpleGrid columns={{sm: 1, base: 2}} gap={4} mb={8}>
                                 <Box>
                                     <HStack color="brandGreen.400" mb={1}><FaClock /> <Text fontWeight="bold">Duration</Text></HStack>
                                     <Text color="gray.300">{courseData.duration}</Text>
