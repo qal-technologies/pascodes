@@ -52,41 +52,28 @@ export default function AdminLoginPage () {
 
     const handleGoogle = async () => {
         setLoading(true);
-
         try {
             const provider = new GoogleAuthProvider();
-            await signInWithPopup(auth, provider);
-            //check if user is admin
-            const user = auth.currentUser;
-            if (user) {
-                const docRef = doc(db, "users", user.uid);
-                const docSnap = await getDoc(docRef);
-                if (!docSnap.exists() || docSnap.data()?.role !== "admin") {
-                        await auth.signOut();
-                        toaster.create({
-                            title: "Access Denied",
-                            description: "You are not authorized to access the admin dashboard.",
-                            type: "error"
-                        });
-                        return;
-                    }
-                }
-            } else {
+            const credential = await signInWithPopup(auth, provider);
+            const adminDoc = await getDoc(doc(db, "users", credential.user.uid));
+
+            if (!adminDoc.exists() || adminDoc.data()?.role !== "admin") {
                 await auth.signOut();
                 toaster.create({
                     title: "Access Denied",
-                    description: "Administrator verification failed.",
+                    description: "You are not authorized to access the admin dashboard.",
                     type: "error"
                 });
                 return;
             }
+
             toaster.create({
                 title: "Welcome back!",
                 description: "Successfully logged into Admin Dashboard via Google.",
                 type: "success"
             });
             router.replace("/admin");
-        } catch(error: unknown) {
+        } catch (error: unknown) {
             console.error("Google Login error:", error);
             const errorMessage = error instanceof Error ? error.message : "Failed to sign in with Google.";
             toaster.create({
