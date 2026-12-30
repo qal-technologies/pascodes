@@ -13,7 +13,7 @@ interface IconBtnProps extends BoxProps {
   children?: React.ReactNode;
   ariaLabel: string;
   scheme?: SystemStyleObject["color"];
-  rounded?: boolean | any;
+  rounded?: boolean;
   bRadius?: number | string;
   size?: 'md' | 'sm' | 'lg';
 }
@@ -64,7 +64,7 @@ export default function IconBtn ({
       initial={animate ? {opacity: 0, scale: 0, y: 50} : undefined}
       animate={animate ? {opacity: 1, scale: 1, y: 0} : undefined}
       exit={{opacity: 0, scale: 0.8, y: 50}}
-      {...rest as any}
+      {...rest}
     >
       {icon}
       {children}
