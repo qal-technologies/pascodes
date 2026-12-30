@@ -38,11 +38,11 @@ export default function BlogSection () {
             id='blog-section'
             bg="brandGreen.900/40">
             <Container alignSelf='center' maxW="container.xl" placeItems='center' justifySelf={'center'} zIndex={99}>
-                <VStack align="start" gap={8} mb={12}>
+                <VStack align="start" gap={{ base: 4, md: 5 }} mb={12}>
                     <Reveal>
-                        <Heading color="white" fontWeight="bold" textAlign={'center'} fontSize={{base: "3xl", md: "5xl"}}
+                        <Heading color="white" fontWeight="bold" textAlign={'center'} fontSize={{base: "2xl", md: "3xl"}}
                             fontFamily='PoppinsSemi'>Latest From
-                            <Text as="span" color="brandGreen.500" className="neon-text" fontSize={{base: "3xl", md: "5xl"}}
+                            <Text as="span" color="brandGreen.500" className="neon-text" fontSize={{base: "2xl", md: "3xl"}}
                                 fontFamily='PoppinsSemi'> The Blog</Text></Heading>
                     </Reveal>
                     <Reveal delay={0.4}>
@@ -52,7 +52,7 @@ export default function BlogSection () {
                     </Reveal>
                 </VStack>
 
-                <SimpleGrid columns={{base: 1, md: 3}} gap={8}>
+                <SimpleGrid columns={{base: 1, md: 3}} gap={{ base: 4, md: 5 }}>
                     {loading ? (
                         [1, 2, 3].map(i => <Box key={i} h="350px" bg="whiteAlpha.100" borderRadius="xl" className="skeleton" />)
                     ) : (
@@ -89,7 +89,7 @@ export default function BlogSection () {
                                                 opacity={0.7}
                                             />
                                         </Box>
-                                        <Box p={6}>
+                                        <Box p={4}>
                                             <Text color="brandGreen.500" fontSize="xs" fontWeight="bold" mb={2}>
                                                 {post.date?.toDate ? post.date.toDate().toLocaleDateString() : 'Recent Post'}
                                             </Text>
