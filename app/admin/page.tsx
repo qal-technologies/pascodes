@@ -467,8 +467,8 @@ export default function AdminDashboard () {
     ];
 
     return (
-        <Box minH="100vh" overflow='hidden' bg="background" color="foreground" minWidth='full'>
-            <Container position={'relative'} minWidth='100%' p={{ base: 3, md: 5 }} >
+        <Box minH="100vh" overflow='hidden' bg="background" color="foreground" minWidth='full' className="min-h-screen w-full overflow-x-clip">
+            <Container position={'relative'} minWidth='100%' p={{ base: 3, md: 5 }} className="mx-auto w-full max-w-none px-3 py-4 md:px-5">
                 <Flex justify="space-between" align="center" mb={4} wrap={'wrap'} gap={3} width='full' mt={4}>
                     <VStack align="start" gap={1}>
                         <Heading color="brandGreen.500" size="2xl" fontSize={{base: 21, md: 24}} fontFamily={'PoppinsSemi'}>
