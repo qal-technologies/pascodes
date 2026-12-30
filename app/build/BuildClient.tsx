@@ -44,6 +44,15 @@ import {
 } from 'react-icons/fa';
 import { BsSearch } from 'react-icons/bs';
 
+interface TrackedBuild {
+  title?: string;
+  lastUpdate?: string;
+  status?: string;
+  name?: string;
+  projectType?: string;
+  estimate?: number;
+}
+
 interface buildProps {
   title: string;
   name: string;
@@ -112,7 +121,7 @@ function BuildPageContent() {
   );
 
   const [trackId, setTrackId] = useState('');
-  const [trackedBuild, setTrackedBuild] = useState<Record<string, unknown> | null>(null);
+  const [trackedBuild, setTrackedBuild] = useState<TrackedBuild | null>(null);
   const [showEstimateDetails, setShowEstimateDetails] = useState(false);
   const [isTrackLoading, setIsTrackLoading] = useState(false);
 
@@ -282,7 +291,15 @@ function BuildPageContent() {
     try {
       const snapshot = await getDoc(doc(db, 'build_tracking', id));
       if (snapshot.exists()) {
-        setTrackedBuild(snapshot.data());
+        const data = snapshot.data();
+        setTrackedBuild({
+          title: typeof data.title === 'string' ? data.title : undefined,
+          lastUpdate: typeof data.lastUpdate === 'string' ? data.lastUpdate : undefined,
+          status: typeof data.status === 'string' ? data.status : undefined,
+          name: typeof data.name === 'string' ? data.name : undefined,
+          projectType: typeof data.projectType === 'string' ? data.projectType : undefined,
+          estimate: typeof data.estimate === 'number' ? data.estimate : undefined,
+        });
       } else {
         setTrackedBuild(null);
         alert('Build ID not found.');
