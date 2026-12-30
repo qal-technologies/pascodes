@@ -104,7 +104,7 @@ interface WaitlistEntry {
 }
 
 export default function AdminDashboard () {
-    const {user, loading: authLoading} = useAuth();
+    const {user, loading: authLoading} = useAuth(true);
     const [builds, setBuilds] = useState<BuildData[]>([]);
     const [contacts, setContacts] = useState<ContactData[]>([]);
     const [blogs, setBlogs] = useState<BlogPost[]>([]);
