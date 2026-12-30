@@ -223,7 +223,7 @@ function BuildPageContent() {
       const breakdownText = priceBreakdown
         ? Object.entries(priceBreakdown).map(([key, value]) =>
             `• ${key}: ${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)}`
-          ).join('\\n')
+          ).join('\n')
         : 'Not provided';
 
       const message = [
@@ -240,7 +240,7 @@ function BuildPageContent() {
         breakdownText,
         '*Description:*',
         build.description,
-      ].join('\\n');
+      ].join('\n');
 
       const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
       const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
