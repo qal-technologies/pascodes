@@ -311,7 +311,7 @@ function BuildPageContent() {
 
   const isScrolled = useScroll();
   return (
-    <Box minH='100svh' h='auto' pb={6} overflowX='hidden'>
+    <Box minH='100svh' h='auto' pb={6} overflowX='hidden' className='min-h-svh w-full overflow-x-clip pb-6'>
       <Flex
         justify='space-between'
         align='center'
@@ -322,7 +322,7 @@ function BuildPageContent() {
         zIndex='99'
         paddingTop={2}
         px={{ base: 3, md: 5 }}
-        height='58px'>
+        height='58px' className='sticky top-0 z-[99] flex items-center justify-between px-3 py-2 backdrop-blur-md'>
         <IconBtn
           icon={<FaArrowLeft />}
           onClick={() => router.back()}
@@ -419,7 +419,7 @@ function BuildPageContent() {
         top='58px'
         borderTopRadius='lg'
         overflow='visible'
-        pb={4}>
+        pb={4} className='mx-2 w-full overflow-visible pb-4'>
         <Tabs.List
           width='100%'
           maxW={'500px'}
@@ -435,7 +435,7 @@ function BuildPageContent() {
           mb={3}
           backdropFilter={'blur(20px) brightness(40%)'}
           background='rgba(0, 0, 0, 0.5)'
-          zIndex={999}>
+          zIndex={999} className='sticky top-0 z-[999] mx-auto mb-3 flex w-full max-w-[500px] items-center gap-1 rounded-full p-1'>
           <Tabs.Trigger
             value='request'
             fontSize='sm'
@@ -462,7 +462,7 @@ function BuildPageContent() {
 
         <Tabs.Content
           value='request'
-          p={2}>
+          p={2} className='p-2'>
           <Flex
             direction={{ base: 'column', lg: 'row' }}
             gap={{ base: 4, lg: 6 }}>
@@ -744,7 +744,7 @@ function BuildPageContent() {
 
         <Tabs.Content
           value='track'
-          p={2}>
+          p={2} className='p-2'>
           <Container maxW='container.md'>
             <VStack
               gap={4}
@@ -796,6 +796,12 @@ function BuildPageContent() {
                 </Button>
               </HStack>
 
+              {trackedBuild?.lastUpdate && (
+                <Box mt={2} rounded='md' border='1px solid' borderColor='brandGreen.500/20' bg='blackAlpha.300' p={3}>
+                  <Text fontSize='xs' color='gray.500' mb={1}>Latest update</Text>
+                  <Text fontSize='sm' color='gray.200'>{trackedBuild.lastUpdate}</Text>
+                </Box>
+              )}
               {trackedBuild && (
                 <VStack
                   align='stretch'
