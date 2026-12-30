@@ -22,7 +22,7 @@ export default function ProjectsSection() {
       bg='black'
       position='relative'
       overflow='hidden'
-      minW={'100vw'}
+      w='full' minW='0'
       id={'projects-section'}
       placeSelf={'center'}>
       {/* Background Accents */}
