@@ -31,7 +31,7 @@ const serviceDetails = [
 
 export default function SpecializedServices () {
     return (
-        <Box py={20} bg="black" p={10}>
+        <Box py={20} bg="black" p={{ base: 4, md: 6 }}>
             <Container maxW="container.xl">
                 <Box
                     width={'30vw'}
@@ -74,17 +74,17 @@ export default function SpecializedServices () {
                         </Reveal>
                     </Box>
 
-                    <SimpleGrid columns={{base: 1, md: 3}} gap={10}>
+                    <SimpleGrid columns={{base: 1, md: 3}} gap={{ base: 4, md: 6 }}>
                         {serviceDetails.map((service, index) => (
                             <Reveal key={index} delay={index * 0.2}>
                                 <VStack
-                                    p={8}
+                                    p={{ base: 3, md: 5 }}
                                     bg="whiteAlpha.50"
                                     borderRadius="3xl"
                                     border="1px solid"
                                     borderColor="whiteAlpha.100"
                                     align="start"
-                                    gap={6}
+                                    gap={4}
                                     transition="all 0.3s"
                                     _hover={{borderColor: service.color, transform: "scale(1.02)"}}
                                     height="full"
