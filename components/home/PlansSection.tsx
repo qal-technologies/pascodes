@@ -95,7 +95,7 @@ export default function PlansSection() {
 
   return (
     <Box
-      py={{ base: 20, md: 28 }}
+      py={{ base: 12, md: 18 }}
       pt={{ base: 16, md: 24 }}
       px={{ base: 4, sm: 6, md: 10 }}
       bg='brandNavy.900'
@@ -163,7 +163,7 @@ export default function PlansSection() {
 
         <Flex
           direction={'row'}
-          gap={8}
+          gap={{ base: 4, md: 5 }}
           justify='space-evenly'
           p={4}
           wrap={'wrap'}>
@@ -175,7 +175,7 @@ export default function PlansSection() {
               width='fit-content'
               glowRadius={30}>
               <VStack
-                p={8}
+                p={{ base: 3, md: 5 }}
                 borderRadius='4xl'
                 flex={1}
                 align='stretch'
@@ -202,7 +202,7 @@ export default function PlansSection() {
                 </Text>
                 <Text
                   color='white'
-                  fontSize='4xl'
+                  fontSize='2xl'
                   fontWeight='bold'
                   my={4}>
                   ${plan.basePrice}+
