@@ -471,8 +471,8 @@ export default function AdminDashboard () {
             <Container position={'relative'} minWidth='100%' p={{ base: 3, md: 5 }} >
                 <Flex justify="space-between" align="center" mb={4} wrap={'wrap'} gap={3} width='full' mt={4}>
                     <VStack align="start" gap={1}>
-                        <Heading color="brandGreen.500" size="2xl" fontSize={{base: 25, md: 30}} fontFamily={'PoppinsSemi'}>
-                            Admin <Text as="span" color="foreground" fontSize={{base: 25, md: 30}} fontFamily={'PoppinsSemi'} >Dashboard</Text>
+                        <Heading color="brandGreen.500" size="2xl" fontSize={{base: 21, md: 24}} fontFamily={'PoppinsSemi'}>
+                            Admin <Text as="span" color="foreground" fontSize={{base: 21, md: 24}} fontFamily={'PoppinsSemi'} >Dashboard</Text>
                         </Heading>
                     </VStack>
 
@@ -624,7 +624,7 @@ export default function AdminDashboard () {
                                                 onClick={() => handleUpdateStatus(selectedBuild, "progress")}
                                                 disabled={selectedBuild.status === 'progress'}
                                                 padding={2}
-                                                paddingInline={5}
+                                                paddingInline={3}
                                                 borderRadius={'md'}
                                             >
                                                 Start Progress
@@ -634,7 +634,7 @@ export default function AdminDashboard () {
                                                 onClick={() => handleUpdateStatus(selectedBuild, "complete")}
                                                 disabled={selectedBuild.status === 'complete'}
                                                 padding={2}
-                                                paddingInline={5}
+                                                paddingInline={3}
                                                 borderRadius={'md'}
                                             >
                                                 Mark Complete
@@ -646,7 +646,7 @@ export default function AdminDashboard () {
                                                     if(reason) handleUpdateStatus(selectedBuild, "cancelled", {reason});
                                                 }}
                                                 padding={2}
-                                                paddingInline={5}
+                                                paddingInline={3}
                                                 borderRadius={'md'}
                                             >
                                                 Cancel Build
@@ -658,7 +658,7 @@ export default function AdminDashboard () {
                                                     if(message) handleUpdateStatus(selectedBuild, "issue", {message});
                                                 }}
                                                 padding={2}
-                                                paddingInline={5}
+                                                paddingInline={3}
                                                 borderRadius={'md'}
                                             >
                                                 Send Update
@@ -699,7 +699,7 @@ export default function AdminDashboard () {
                     </Tabs.Content>
 
                     <Tabs.Content value="blogs">
-                        <VStack align="stretch" gap={6}>
+                        <VStack align="stretch" gap={3}>
                             <HStack justify="space-between">
                                 <Heading size="md" color="white" fontFamily={'PoppinsSemi'}>Blog Posts</Heading>
                                 <Button
@@ -728,12 +728,12 @@ export default function AdminDashboard () {
                                 </Button>
                             </HStack>
 
-                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={6}>
+                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={3}>
                                 {blogs.filter(p => !p.category || p.category === 'Blog').map(post => (
                                     <Box
                                         key={post.id}
                                         bg="whiteAlpha.50"
-                                        p={6}
+                                        p={4}
                                         borderRadius="xl"
                                         border="1px solid"
                                         borderColor="whiteAlpha.100"
@@ -770,7 +770,7 @@ export default function AdminDashboard () {
                     </Tabs.Content>
 
                     <Tabs.Content value="posts">
-                        <VStack align="stretch" gap={6}>
+                        <VStack align="stretch" gap={3}>
                             <HStack justify="space-between">
                                 <Heading size="md" color="white" fontFamily={'PoppinsSemi'}>General Posts</Heading>
                                 <Button
@@ -799,12 +799,12 @@ export default function AdminDashboard () {
                                 </Button>
                             </HStack>
 
-                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={6}>
+                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={3}>
                                 {blogs.filter(p => p.category && p.category !== 'Blog').map(post => (
                                     <Box
                                         key={post.id}
                                         bg="whiteAlpha.50"
-                                        p={6}
+                                        p={4}
                                         borderRadius="xl"
                                         border="1px solid"
                                         borderColor="whiteAlpha.100"
@@ -841,18 +841,18 @@ export default function AdminDashboard () {
                     </Tabs.Content>
 
                     <Tabs.Content value="courses">
-                        <VStack align="stretch" gap={6}>
+                        <VStack align="stretch" gap={3}>
                             <HStack justify="space-between">
                                 <Heading size="md" color="white" fontFamily={'PoppinsSemi'}>Courses Management</Heading>
                                 <Button colorPalette="brandGreen" onClick={() => setIsCourseModalOpen(true)} padding={2} paddingInline={4}>Add New Course</Button>
                             </HStack>
 
-                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={6}>
+                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={3}>
                                 {courses.map(course => (
                                     <Box
                                         key={course.id}
                                         bg="whiteAlpha.50"
-                                        p={6}
+                                        p={4}
                                         borderRadius="xl"
                                         border="1px solid"
                                         borderColor="whiteAlpha.100"
@@ -883,7 +883,7 @@ export default function AdminDashboard () {
                     </Tabs.Content>
 
                     <Tabs.Content value="waitlist">
-                        <VStack align="stretch" gap={6}>
+                        <VStack align="stretch" gap={3}>
                             <HStack justify="space-between">
                                 <Heading size="md" color="white" fontFamily={'PoppinsSemi'}>Waitlist Management</Heading>
                                 <Button colorPalette="cyan" onClick={handleExportCSV} padding={2} paddingInline={4} borderRadius="xl">
@@ -936,7 +936,7 @@ export default function AdminDashboard () {
                     </Tabs.Content>
 
                     <Tabs.Content value="settings">
-                        <VStack align="stretch" gap={8}>
+                        <VStack align="stretch" gap={4}>
                             <Box>
                                 <Heading size="md" mb={4} color="white" fontFamily={'PoppinsSemi'}>Global Announcements</Heading>
                                 <VStack gap={4} align="stretch">
@@ -994,7 +994,7 @@ export default function AdminDashboard () {
 
                             <Box>
                                 <Heading size="md" mb={4} color="white" fontFamily={'PoppinsSemi'}>News Ticker</Heading>
-                                <Box bg="whiteAlpha.50" p={6} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.100">
+                                <Box bg="whiteAlpha.50" p={4} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.100">
                                     <VStack align="stretch" gap={4}>
                                         <HStack justify="space-between">
                                             <Text color="gray.400" fontSize="sm">Ticker Visibility</Text>
@@ -1050,7 +1050,7 @@ export default function AdminDashboard () {
                                 />
                             </Box>
 
-                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={6}>
+                            <SimpleGrid columns={{base: 1, md: 2, lg: 3}} gap={3}>
                                 {contacts
                                     .filter(c =>
                                         c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -1061,7 +1061,7 @@ export default function AdminDashboard () {
                                         <Box
                                             key={contact.id}
                                             bg="whiteAlpha.50"
-                                            p={6}
+                                            p={4}
                                             borderRadius="xl"
                                             border="1px solid"
                                             borderColor={contact.status === 'unread' ? "brandGreen.500" : "whiteAlpha.200"}
@@ -1101,7 +1101,7 @@ export default function AdminDashboard () {
                         display="flex"
                         alignItems="center"
                         justifyContent="center"
-                        p={6}
+                        p={4}
                         onClick={() => setSelectedContact(null)}
                     >
                         <Box
@@ -1115,7 +1115,7 @@ export default function AdminDashboard () {
                             borderColor="whiteAlpha.200"
                             position='relative'
                         >
-                            <HStack justify="space-between" mb={6} justifyContent='space-between'>
+                            <HStack justify="space-between" mb={3} justifyContent='space-between'>
                                 <VStack align="start" gap={1}>
                                     <Heading size="lg" color="white">{selectedContact.name}</Heading>
                                     <Text color="brandGreen.500" fontSize='sm'>{selectedContact.email}</Text>
@@ -1131,7 +1131,7 @@ export default function AdminDashboard () {
                                 </IconButton>
                             </HStack>
 
-                            <VStack align="stretch" gap={6}>
+                            <VStack align="stretch" gap={3}>
                                 <Box>
                                     <Text color="gray.500" fontSize="xs" textTransform="uppercase" fontWeight="bold" mb={2}>Subject</Text>
                                     <Text color="white" fontSize="lg">{selectedContact.subject}</Text>
@@ -1190,7 +1190,7 @@ export default function AdminDashboard () {
                         display="flex"
                         alignItems="center"
                         justifyContent="center"
-                        p={6}
+                        p={4}
                         onClick={() => {
                             setIsCourseModalOpen(false);
                             setSelectedCourse(null);
@@ -1208,7 +1208,7 @@ export default function AdminDashboard () {
                             maxH="90vh"
                             overflowY="auto"
                         >
-                            <Heading size="lg" color="white" mb={6}>{selectedCourse ? 'Edit Course' : 'Create New Course'}</Heading>
+                            <Heading size="lg" color="white" mb={3}>{selectedCourse ? 'Edit Course' : 'Create New Course'}</Heading>
                             <VStack gap={4}>
                                 <Input
                                     placeholder="Course Title"
