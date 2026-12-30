@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
 
     const data = await res.json();
     if (data.error) {
-      return NextResponse.json({ success: false, error: data.(error instanceof Error ? error.message : "Unexpected server error") }, { status: 400 });
+      return NextResponse.json({ success: false, error: data.error.message }, { status: 400 });
     }
 
     return NextResponse.json({ success: true, url: data.url });
