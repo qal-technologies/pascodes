@@ -29,7 +29,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { estimatePrice } from '@/lib/price-estimator';
 import { convertCurrency } from '@/lib/currency-converter';
 import { db } from '@/lib/firebase';
-import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
+import { collection, addDoc, query, where, getDocs, doc, getDoc, writeBatch } from 'firebase/firestore';
 import IconBtn from '@/components/buttons/IconBtn';
 import { BiEnvelope } from 'react-icons/bi';
 import { useScroll } from '@/hooks/useScroll';
@@ -199,7 +199,8 @@ function BuildPageContent() {
     const buildId = (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/-/g, '').slice(0, 12).toUpperCase();
 
     try {
-      await addDoc(collection(db, 'builds'), {
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'builds', buildId), {
         ...build,
         estimate,
         convertedPrice,
@@ -209,6 +210,14 @@ function BuildPageContent() {
         status: 'pending',
         createdAt: new Date().toISOString(),
       });
+      batch.set(doc(db, 'build_tracking', buildId), {
+        buildId,
+        title: build.title,
+        projectType: build.projectType,
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+      });
+      await batch.commit();
 
       const breakdownText = priceBreakdown
         ? Object.entries(priceBreakdown).map(([key, value]) =>
@@ -265,23 +274,20 @@ function BuildPageContent() {
   };
 
   const handleTrackBuild = async () => {
-    if (!trackId.trim()) return;
+    const id = trackId.trim().toUpperCase();
+    if (!id) return;
     setIsTrackLoading(true);
     try {
-      const q = query(
-        collection(db, 'builds'),
-        where('buildId', '==', trackId.trim().toUpperCase()),
-      );
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        setTrackedBuild(snap.docs[0].data());
+      const snapshot = await getDoc(doc(db, 'build_tracking', id));
+      if (snapshot.exists()) {
+        setTrackedBuild(snapshot.data());
       } else {
-        alert('Build ID not found.');
         setTrackedBuild(null);
+        alert('Build ID not found.');
       }
-    } catch (err) {
-      console.error(err);
-      alert('Error tracking build.');
+    } catch (error) {
+      console.error('Unable to track build:', error);
+      alert('Unable to retrieve this build status. Please try again.');
     } finally {
       setIsTrackLoading(false);
     }
