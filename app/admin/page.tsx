@@ -1204,10 +1204,18 @@ export default function AdminDashboard () {
                 <BlogModal
                     open={isBlogModalOpen}
                     onClose={() => setIsBlogModalOpen(false)}
-                    blog={selectedBlog as any || newBlog as any}
+                    blog={selectedBlog ?? newBlog ?? {id: "", title: "", excerpt: "", image: "", date: null, slug: "", category: "", content: ""}}
                     setBlog={(blog) => {
-                        if(selectedBlog) setSelectedBlog(blog as any);
-                        else setNewBlog(blog as any);
+                        if (selectedBlog) setSelectedBlog({ ...selectedBlog, ...blog });
+                        else setNewBlog((current) => ({
+                            id: current?.id ?? "",
+                            title: current?.title ?? "",
+                            excerpt: current?.excerpt ?? "",
+                            image: current?.image ?? "",
+                            date: current?.date ?? null,
+                            slug: current?.slug ?? "",
+                            ...blog,
+                        }));
                     }}
                     onSave={handleSaveBlog}
                     isEditing={!!selectedBlog}
@@ -1445,7 +1453,7 @@ export default function AdminDashboard () {
                                                         checked={section.videoType === 'youtube'}
                                                         onCheckedChange={async ({checked}) => {
                                                             const type = checked ? 'youtube' : 'upload';
-                                                            const update = (s: CourseSection) => s.id === section.id ? {...s, videoType: type as any} : s;
+                                                            const update = (s: CourseSection) => s.id === section.id ? {...s, videoType: type} : s;
                                                             if(selectedCourse) setSelectedCourse({...selectedCourse, sections: selectedCourse.sections?.map(update)});
                                                             else setNewCourse({...newCourse, sections: newCourse.sections?.map(update)});
                                                         }}
