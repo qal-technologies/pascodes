@@ -671,7 +671,8 @@ export default function AdminDashboard () {
                                                 (
                                                     <Button variant="outline" colorPalette={'#00d435'} onClick={() => {
                                                         if(!selectedBuild.phone) return;
-                                                        window.open('https://wa.me/' + selectedBuild.phone);
+                                                        const phone = String(selectedBuild.phone).replace(/[^0-9]/g, '');
+                                                        if (phone) window.open('https://wa.me/' + phone, '_blank', 'noopener,noreferrer');
                                                     }}>
                                                         <FaWhatsapp style={{marginRight: "8px"}} /> Chat on WhatsApp
                                                     </Button>
