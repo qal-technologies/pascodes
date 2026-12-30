@@ -114,6 +114,8 @@ export default function AdminDashboard () {
 
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedBuild, setSelectedBuild] = useState<BuildData | null>(null);
+    const [buildAction, setBuildAction] = useState<"cancelled" | "issue" | null>(null);
+    const [buildActionMessage, setBuildActionMessage] = useState("");
     const [selectedContact, setSelectedContact] = useState<ContactData | null>(null);
 
     // Modals & New Items
@@ -642,8 +644,8 @@ export default function AdminDashboard () {
                                             <Button
                                                 colorPalette="red" variant="solid"
                                                 onClick={() => {
-                                                    const reason = prompt("Enter cancellation reason:");
-                                                    if(reason) handleUpdateStatus(selectedBuild, "cancelled", {reason});
+                                                    setBuildAction("cancelled");
+                                                    setBuildActionMessage("");
                                                 }}
                                                 padding={2}
                                                 paddingInline={3}
@@ -654,8 +656,8 @@ export default function AdminDashboard () {
                                             <Button
                                                 colorPalette="yellow" variant="subtle"
                                                 onClick={() => {
-                                                    const message = prompt("Enter update message:");
-                                                    if(message) handleUpdateStatus(selectedBuild, "issue", {message});
+                                                    setBuildAction("issue");
+                                                    setBuildActionMessage("");
                                                 }}
                                                 padding={2}
                                                 paddingInline={3}
@@ -664,6 +666,37 @@ export default function AdminDashboard () {
                                                 Send Update
                                             </Button>
                                         </HStack>
+                                        {buildAction && (
+                                            <VStack align="stretch" gap={2} mt={3}>
+                                                <Text fontSize="xs" color="gray.400">
+                                                    {buildAction === "cancelled" ? "Cancellation reason" : "Message to the client"}
+                                                </Text>
+                                                <Textarea
+                                                    value={buildActionMessage}
+                                                    onChange={event => setBuildActionMessage(event.target.value)}
+                                                    placeholder={buildAction === "cancelled" ? "Explain why this build is being cancelled..." : "Write a concise project update..."}
+                                                    rows={3}
+                                                    size="sm"
+                                                />
+                                                <HStack justify="end" gap={2}>
+                                                    <Button size="xs" variant="ghost" onClick={() => setBuildAction(null)}>Close</Button>
+                                                    <Button
+                                                        size="xs"
+                                                        colorPalette={buildAction === "cancelled" ? "red" : "yellow"}
+                                                        disabled={!buildActionMessage.trim()}
+                                                        onClick={() => {
+                                                            const action = buildAction;
+                                                            const message = buildActionMessage.trim();
+                                                            setBuildAction(null);
+                                                            setBuildActionMessage("");
+                                                            void handleUpdateStatus(selectedBuild, action, action === "cancelled" ? {reason: message} : {message});
+                                                        }}
+                                                    >
+                                                        Prepare WhatsApp update
+                                                    </Button>
+                                                </HStack>
+                                            </VStack>
+                                        )}
                                         </details>
 
                                         <HStack pt={6} justify="center" wrap={'wrap'}>
