@@ -20,13 +20,13 @@ const skills = [
 
 export default function SkillsSection () {
     return (
-        <Section padding={12} pt={'110px'} pb={'100px'} bgColor="background" id='skills-section'>
+        <Section padding={{ base: 5, md: 10 }} pt={{ base: "5rem", md: "6.5rem" }} pb={{ base: "4.5rem", md: "6rem" }} bgColor="background" id='skills-section'>
             <Box width={300} bg={'brandGreen.600'} height={300} borderRadius={'50%'} position='absolute' top={-20} left={-20} opacity={.2} filter={'blur(100px) brightness(120%)'} />
 
             <Container alignSelf='center' maxW="container.xl" placeItems='center' justifySelf={'center'} zIndex={99}>
                 <VStack gap={4} mb={12} textAlign="center">
                     <Text
-                        fontSize={{base: "3xl", md: "5xl"}}
+                        fontSize={{base: "2xl", sm: "3xl", md: "4xl"}}
                         fontWeight="bold"
                         color="brandGreen.500"
                         fontFamily="PoppinsSemi"
@@ -38,12 +38,12 @@ export default function SkillsSection () {
                         Crafting high-performance, scalable solutions across web, mobile, and cloud platforms using cutting-edge technologies.
                     </Text>
                 </VStack>
-                <SimpleGrid columns={{base: 2, sm: 3, md: 4, lg: 5}} gap={10} alignContent={'center'} justifyContent={'center'}>
+                <SimpleGrid columns={{base: 2, sm: 3, md: 4, lg: 5}} gap={{ base: 4, sm: 6, md: 8 }} alignContent={'center'} justifyContent={'center'}>
                     {skills.map((skill, index) => (
                         <Reveal key={skill.name} delay={0.1 * index} glow>
                             <VStack
                                 bg="whiteAlpha.50"
-                                p={6}
+                                p={{ base: 4, md: 6 }}
                                 borderRadius="xl"
                                 border="1px solid"
                                 borderColor="whiteAlpha.100"
