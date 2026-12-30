@@ -68,7 +68,7 @@ export default function ContactSection () {
                 <SimpleGrid columns={{base: 1, md: 2}} gap={16}>
                     <Box>
                         <Reveal>
-                            <Heading color="foreground" mb={6} size="xl" fontSize={{base: "3xl", md: "5xl"}}
+                            <Heading color="foreground" mb={6} size="xl" fontSize={{base: "2xl", md: "3xl"}}
 
                                 fontFamily="PoppinsSemi"
                             >
@@ -84,7 +84,7 @@ export default function ContactSection () {
                             </Text>
                         </Reveal>
 
-                        <VStack align="stretch" gap={8}>
+                        <VStack align="stretch" gap={{ base: 4, md: 5 }}>
                             <Reveal delay={0.4}>
                                 <ContactItem
                                     icon={<FaEnvelope />}
@@ -117,7 +117,7 @@ export default function ContactSection () {
                         <Box
                             as="form"
                             onSubmit={handleSubmit}
-                            p={8}
+                            p={{ base: 3, md: 5 }}
                             borderRadius="2xl"
                             className="glass-panel"
                             pt={25}
