@@ -69,7 +69,7 @@ Return strictly valid JSON in this exact structure without markdown backticks:
       explanation: parsed.explanation || "Gemini AI analysis complete.",
       verb: baseEstimate.verb,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Gemini API estimation error:", error);
     const fallback = estimatePrice({
       projectType: "webapp",
